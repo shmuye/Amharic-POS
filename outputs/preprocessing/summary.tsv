@@ -1,0 +1,5 @@
+subset	articles	sentences	tokens	word_types	tags
+train	852	6460	165063	28356	31
+val	106	772	19702	7016	29
+test	107	853	21819	7432	29
+overall	1065	8085	206584	32587	31

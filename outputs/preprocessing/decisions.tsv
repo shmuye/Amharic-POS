@@ -1,0 +1,17 @@
+rule	count
+empty token or tag: dropped	33
+end mark attached to word: split off	4
+missing tag: set NUMCR	15
+missing tag: set PUNC	1
+multi-word token: split, tag copied to each word	5418
+punctuation tagged CONJ: set PUNC	1
+punctuation tagged N: set PUNC	3
+punctuation tagged NP: set PUNC	2
+punctuation tagged NPC: set PUNC	2
+punctuation tagged NUMC: set PUNC	1
+punctuation tagged PREP: set PUNC	2
+punctuation tagged V: set PUNC	3
+punctuation tagged VREL: set PUNC	1
+stray end mark with no words: dropped	8
+text tagged PUNC: dropped	42
+text tagged PUNC: text dropped, end mark kept	16
