@@ -1,2 +1,6 @@
-.venv
-.vscode
+.venv/
+.vscode/
+
+# Python bytecode caches at any directory level
+**/__pycache__/
+**/*.py[cod]
