@@ -1,0 +1,170 @@
+========================================================================
+WORKED EXAMPLE
+========================================================================
+Sentence: እኔ ኢትዮጵያያዊ ኩሩ ነኝ
+  w1 = እኔ   (<UNK>)
+  w2 = ኢትዮጵያያዊ   (<UNK>)
+  w3 = ኩሩ   (<UNK>)
+  w4 = ነኝ   (<UNK>)
+Only the best tags at each position are printed. The max in every step
+is taken over all 31 tags; all candidates are saved in recursion_candidates.csv.
+
+1. Initial probabilities used: V_1(t) = log pi(t) + log B(t, w_1)
+   tag       pi(t)      log pi       log B      V_1(t)
+     N    0.201075      -1.604      -2.768      -4.372
+    NP    0.458029      -0.781      -2.146      -2.927
+   NPC    0.028019      -3.575      -1.024      -4.599
+    VP    0.020124      -3.906      -1.637      -5.543
+
+2. Emission values B(t, w_i) used
+ pos     tag      B(t,w_i)       log B
+   1       N     6.276e-02      -2.768
+   1      NP     1.169e-01      -2.146
+   1     NPC     3.592e-01      -1.024
+   1      VP     1.946e-01      -1.637
+   2       N     6.276e-02      -2.768
+   2      NC     2.594e-01      -1.349
+   2      NP     1.169e-01      -2.146
+   2      VP     1.946e-01      -1.637
+   3       N     6.276e-02      -2.768
+   3      NP     1.169e-01      -2.146
+   3       V     1.029e-01      -2.274
+   3      VP     1.946e-01      -1.637
+   4       N     6.276e-02      -2.768
+   4      NP     1.169e-01      -2.146
+   4       V     1.029e-01      -2.274
+   4      VP     1.946e-01      -1.637
+
+3. Recursion: V_i(t) = V_{i-1}(t') + log A(t'->t) + log B(t, w_i), t' = best predecessor
+ pos     tag      t'      A(t'->t)  V_{i-1}(t')       log A       log B      V_i(t)
+   2       N      NP     5.189e-01      -2.927      -0.656      -2.768      -6.351
+   2      NC      NP     3.797e-02      -2.927      -3.271      -1.349      -7.548
+   2      NP      NP     1.370e-01      -2.927      -1.988      -2.146      -7.061
+   2      VP      NP     5.045e-02      -2.927      -2.987      -1.637      -7.551
+   3       N       N     3.194e-01      -6.351      -1.141      -2.768     -10.261
+   3      NP       N     1.514e-01      -6.351      -1.888      -2.146     -10.385
+   3       V       N     8.525e-02      -6.351      -2.462      -2.274     -11.087
+   3      VP       N     1.127e-01      -6.351      -2.183      -1.637     -10.172
+   4       N      NP     5.189e-01     -10.385      -0.656      -2.768     -13.810
+   4      NP      VP     1.759e-01     -10.172      -1.738      -2.146     -14.056
+   4       V      VP     1.265e-01     -10.172      -2.067      -2.274     -14.513
+   4      VP       N     1.127e-01     -10.261      -2.183      -1.637     -14.081
+
+4. V matrix (best scores shown; '.' = not among the best at that position)
+   tag         V_1         V_2         V_3         V_4
+     N      -4.372      -6.351     -10.261     -13.810
+    NC           .      -7.548           .           .
+    NP      -2.927      -7.061     -10.385     -14.056
+   NPC      -4.599           .           .           .
+     V           .           .     -11.087     -14.513
+    VP      -5.543      -7.551     -10.172     -14.081
+
+5. Backpointer matrix bp_i(t)  (position 1 has none)
+   tag      bp_2      bp_3      bp_4
+     N        NP         N        NP
+    NC        NP        NP        NP
+    NP        NP         N        VP
+   NPC       NPC         N         N
+     V        NP         N        VP
+    VP        NP         N         N
+
+6. Termination: t_n* = argmax_t V_n(t) = N  (V_n = -13.810)
+
+7. Backtracking: t_{i-1}* = bp_i(t_i*)
+  t_4* = N
+  t_3* = bp_4(N) = NP
+  t_2* = bp_3(NP) = N
+  t_1* = bp_2(N) = NP
+
+8. Output tag sequence
+  እኔ/NP  ኢትዮጵያያዊ/N  ኩሩ/NP  ነኝ/N
+
+Check: the plain-Python implementation gives the same path and score (-13.809707).
+
+========================================================================
+UNDERFLOW DEMONSTRATION (first n tokens of consecutive validation sentences)
+========================================================================
+     n       raw product       log score  exp(log score)
+    10         2.220e-35          -79.79       2.220e-35
+    20         4.496e-66         -150.47       4.496e-66
+    40        5.053e-134         -306.93      5.053e-134
+    80        3.234e-248         -569.87      3.234e-248
+   160         0.000e+00        -1122.44       0.000e+00
+   320         0.000e+00        -2135.53       0.000e+00
+Where the raw product shows 0.0 it has underflowed: every path would look equally
+impossible. The log score stays finite and usable at any length.
+
+========================================================================
+TAGGED SENTENCES (validation set; one contains an unknown word)
+========================================================================
+
+Sentence 1:
+  በአዳማ             pred=NP     gold=NP    
+  ልዩ               pred=ADJ    gold=ADJ   
+  ዞን               pred=N      gold=N     
+  በተጠናቀቀው          pred=VP     gold=VP    
+  የበጀት             pred=NP     gold=NP    
+  አመት              pred=N      gold=N     
+  በ6.8ሚሊየን         pred=NP     gold=NUMP    [UNK]  <-- differs from gold
+  ብር               pred=N      gold=N     
+  ከተጀመሩት           pred=VP     gold=VP    
+  12               pred=NUMCR  gold=NUMCR 
+  ፕሮጀክቶች           pred=N      gold=N     
+  መካከል             pred=PREP   gold=PREP  
+  አብዛኞቹ            pred=ADJ    gold=ADJ   
+  ተጠናቅቀው           pred=V      gold=V     
+  50ሺ              pred=NUMCR  gold=NUMCR 
+  ነዋሪዎችን           pred=N      gold=N     
+  ተጠቃሚ             pred=N      gold=N     
+  ማድረጋቸው           pred=VN     gold=VN    
+  ተገለጸ             pred=V      gold=V     
+  ።                pred=PUNC   gold=PUNC  
+
+Sentence 2:
+  በልዩ              pred=ADJP   gold=ADJP  
+  ዞኑ               pred=N      gold=N     
+  የቴክኒክ            pred=NP     gold=NP    
+  አገልግሎትና          pred=NC     gold=NC    
+  የከተማ             pred=NP     gold=NP    
+  ቦታ               pred=N      gold=N     
+  አስተዳደር           pred=N      gold=N     
+  ክፍል              pred=N      gold=N     
+  ሃላፊ              pred=N      gold=N     
+  አቶ               pred=ADJ    gold=ADJ   
+  ግዛው              pred=N      gold=N       [UNK]
+  ድንቁ              pred=N      gold=N       [UNK]
+  ዛሬ               pred=ADV    gold=ADV   
+  ለዋልታ             pred=NP     gold=NP    
+  እንፎርሜሽን          pred=N      gold=N     
+  ማእከል             pred=N      gold=N     
+  እንደገለጹት          pred=VP     gold=VP    
+  በልዩ              pred=ADJP   gold=ADJP  
+  ዞኑ               pred=N      gold=N     
+  13               pred=NUMCR  gold=NUMCR 
+  ቀበሌዎች            pred=N      gold=N     
+  ተገንብተው           pred=VP     gold=V       [UNK]  <-- differs from gold
+  ለአገልግሎት          pred=NP     gold=NP    
+  የበቁት             pred=N      gold=VREL    [UNK]  <-- differs from gold
+  የመንገድ            pred=NP     gold=NP    
+  ፣                pred=PUNC   gold=PUNC  
+  የግብርናና           pred=NPC    gold=NPC   
+  የመሰረታዊ           pred=NP     gold=ADJP    [UNK]  <-- differs from gold
+  ልማት              pred=N      gold=N     
+  ፕሮጀክቶች           pred=N      gold=N     
+  ናቸው              pred=V      gold=AUX     <-- differs from gold
+  ።                pred=PUNC   gold=PUNC  
+
+Sentence 3:
+  የአዳማ             pred=NP     gold=NP      [UNK]
+  ልዩ               pred=ADJ    gold=ADJ   
+  ዞን               pred=N      gold=N     
+  በተለይ             pred=ADV    gold=ADV   
+  በክረምት            pred=NP     gold=NP    
+  ወራት              pred=N      gold=N     
+  በተደጋጋሚ           pred=NP     gold=NP    
+  ለጎርፍ             pred=N      gold=NP      [UNK]  <-- differs from gold
+  አደጋ              pred=N      gold=N     
+  የምትጋለጥ           pred=N      gold=VREL    [UNK]  <-- differs from gold
+  መሆኑ              pred=VN     gold=VN    
+  ይታወሳል            pred=V      gold=V     
+  ።                pred=PUNC   gold=PUNC  
