@@ -10,18 +10,18 @@ Words not in the training vocabulary are mapped to <UNK> and marked.
 import argparse
 import sys
 
-from tokenizer import tokenize
+from tokenizer import split_sentences
 from viterbi import Tagger
 
+
 def show(tagger, text):
-    words = tokenize(text)
-    if not words:
-        return
-    width = max(len(w) for w in words)
-    for word, tag, unknown in tagger.tag(words):
-        mark = "   <UNK>" if unknown else ""
-        print(f"  {word.ljust(width)}  {tag}{mark}")
-    print()
+    """Tag every sentence in the text; each sentence is decoded separately."""
+    for words in split_sentences(text):
+        width = max(len(w) for w in words)
+        for word, tag, unknown in tagger.tag(words):
+            mark = "   <UNK>" if unknown else ""
+            print(f"  {word.ljust(width)}  {tag}{mark}")
+        print()
 
 
 def main():
