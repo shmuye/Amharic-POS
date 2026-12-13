@@ -1,0 +1,31 @@
+ADJ	adjective
+ADJC	adjective with conjunction
+ADJP	adjective with preposition
+ADJPC	adjective with preposition and conjunction
+ADV	adverb
+AUX	auxiliary verb
+CONJ	conjunction
+INT	interjection
+N	noun
+NC	noun with attached conjunction
+NP	noun with attached preposition
+NPC	noun with preposition and conjunction
+NUMC	number with conjunction
+NUMCR	cardinal number
+NUMOR	ordinal number
+NUMP	number with preposition
+NUMPC	number with preposition and conjunction
+PREP	preposition
+PREPC	preposition with conjunction
+PRON	pronoun
+PRONC	pronoun with conjunction
+PRONP	pronoun with preposition
+PRONPC	pronoun with preposition and conjunction
+PUNC	punctuation
+UNC	unclassified
+V	verb
+VC	verb with conjunction
+VN	verbal noun
+VP	verb with preposition
+VPC	verb with preposition and conjunction
+VREL	relative verb

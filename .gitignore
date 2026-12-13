@@ -4,3 +4,4 @@
 # Python bytecode caches at any directory level
 **/__pycache__/
 **/*.py[cod]
+/data/raw/GPAC.txt

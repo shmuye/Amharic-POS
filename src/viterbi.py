@@ -1,6 +1,7 @@
 """Task 3: Viterbi decoding in log space, written from scratch (NumPy arrays only)."""
 import numpy as np
 
+from tokenizer import fold_variants
 from train import UNK, load_model
 
 
@@ -42,23 +43,37 @@ def viterbi(obs, log_pi, log_A, log_B):
 
 
 class Tagger:
-    """Loads a saved model and tags tokenised sentences."""
+    """Loads a saved model and tags tokenised sentences.
 
-    def __init__(self, model=None):
+    fold=False (default) is the model exactly as trained on WIC. With fold=True, a word
+    that is missing from the vocabulary is looked up again with traditional letter
+    variants folded to WIC's spelling (used for GPAC and the command-line tool only).
+    """
+
+    def __init__(self, model=None, fold=False):
         model = model or load_model()
         self.tags = model["tags"]
         self.word_id = {w: i for i, w in enumerate(model["words"])}
         self.log_pi = np.log(model["pi"])
         self.log_A = np.log(model["A"])
         self.log_B = np.log(model["B"])
+        self.fold = fold
+
+    def word_index(self, word):
+        """Vocabulary id of a word, or None if it is not in the vocabulary."""
+        index = self.word_id.get(word)
+        if index is None and self.fold:
+            index = self.word_id.get(fold_variants(word))
+        return index
 
     def encode(self, words):
         """Map each word to its id; words outside the vocabulary become <UNK>."""
         unk = self.word_id[UNK]
-        return [self.word_id.get(w, unk) for w in words]
+        ids = [self.word_index(w) for w in words]
+        return [unk if i is None else i for i in ids]
 
     def is_unknown(self, word):
-        return word not in self.word_id or word == UNK
+        return self.word_index(word) is None or word == UNK
 
     def tag(self, words):
         """Return a list of (word, predicted tag, is_unknown)."""

@@ -10,9 +10,41 @@ Check against validation data:  python3 src/tokenizer.py
 from preprocess import clean_word
 
 EDGE_PUNCT = set("።፣፤፧፡፥፦፨!?,;:\"'()[]{}«»“”‘’<>/-.…*")
+ALWAYS_SEPARATE = "።፧፣፤!?"
+
+
+def _build_fold_map():
+    """Map the extra letter families of traditional spelling onto the forms WIC uses.
+
+    ሐ ኀ -> ሀ,  ሠ -> ሰ,  ዐ -> አ,  ፀ -> ጸ  (same vowel order), and ዓ -> አ because
+    WIC writes ዓመት as አመት and ዓ.ም as አ.ም.
+    """
+    mapping = {}
+    for canonical, variants in ((0x1200, (0x1210, 0x1280)), (0x1230, (0x1220,)),
+                                (0x12A0, (0x12D0,)), (0x1338, (0x1340,))):
+        for variant in variants:
+            for i in range(8):
+                mapping[chr(variant + i)] = chr(canonical + i)
+    mapping["ዓ"] = "አ"
+    return str.maketrans(mapping)
+
+
+_FOLD = _build_fold_map()
+
+
+def fold_variants(word):
+    return word.translate(_FOLD)
+
+
+def normalise(text):
+    """GPAC marks a sentence end with two Ethiopic colons; WIC uses the full stop ።."""
+    return text.replace("፡፡", "።")
 
 
 def tokenize(text):
+    text = normalise(text)
+    for mark in ALWAYS_SEPARATE:          # these are never part of a word
+        text = text.replace(mark, f" {mark} ")
     tokens = []
     for chunk in text.split():
         chunk = clean_word(chunk)

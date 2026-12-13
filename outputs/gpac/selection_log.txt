@@ -1,0 +1,14 @@
+GPAC file: 1,063,098,071 bytes, read 200 chunks of 200,000 bytes at seeded random offsets (seed 42)
+Sentence marks written as two Ethiopic colons, converted to ።: 54,911
+Sentences rejected while scanning:
+    33240  length outside 6-40 tokens
+     7890  fewer than 90% Ethiopic words
+       22  duplicate
+Sentences sampled (5 per chunk at most): 1000
+
+Tagged 1000 sentences, 16896 tokens
+Unknown tokens, exact WIC spelling only: 7264 (43.0% of all tokens; 46.6% of non-punctuation tokens)
+Unknown tokens after folding traditional letters: 6694 (39.6% of all tokens)
+Unknown among non-punctuation tokens: 6542 of 15255 (42.9%)
+Most frequent unknown words: እኔ (13), ይል (12), እንዲህ (12), እኛ (9), ዓ (9), ም (9), ይመስላል (9), ብዬ (9), ለምን (8), አገራት (8), ተብሏል (8), ሥርዓት (8), አምላክ (8), ማን (7), ናት (6)
+Manual sample: 25 sentences with 8-20 tokens, drawn at random (seed 43) from the sampled sentences

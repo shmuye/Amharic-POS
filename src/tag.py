@@ -6,6 +6,7 @@ Usage:
   python3 src/tag.py                           interactive: type a sentence, Enter to tag,
                                                empty line or Ctrl-D to quit
 Words not in the training vocabulary are mapped to <UNK> and marked.
+(Traditional spellings such as ሥራ are first tried in WIC's spelling, ስራ.)
 """
 import argparse
 import sys
@@ -30,7 +31,7 @@ def main():
     parser.add_argument("--file", help="text file with one sentence per line")
     args = parser.parse_args()
 
-    tagger = Tagger()
+    tagger = Tagger(fold=True)
 
     if args.file:
         with open(args.file, encoding="utf-8") as f:
