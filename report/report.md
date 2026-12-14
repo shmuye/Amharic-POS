@@ -180,7 +180,20 @@ The goal is the tag sequence with the highest joint probability, argmax_T P(T | 
 **Worked example.** The file `outputs/viterbi/worked_example.txt` traces the sentence `ልዩ ዞኑ ያስገነባቸው ፕሮጀክቶች` (all four words known) step by step: the pi, A and B values used, the V matrix after
 initialisation, every recursion step, the backpointers, the final argmax, the backtrack and the output tags. The code output matches the hand trace
 (`V.csv`, `backpointers.csv`, `recursion_candidates.csv` hold the full tables). 
-> *Pending: the group's own hand calculation of this sentence is to be attached next to the code output.*
+
+**Hand trace** (`report/hand_trace.md`). The same sentence is traced by hand over four candidate tags (ADJ, N, VP, VREL), with every log value rounded to 3 decimals: the π, A and B
+values used, V1 after initialisation, every candidate sum V_{i-1}(t') + log A(t' → t) in each recursion step, the V and backpointer matrices, termination and backtracking.
+Four tags suffice because every best predecessor on the winning path is among them. The main steps:
+
+| Word | ልዩ | ዞኑ | ያስገነባቸው | ፕሮጀክቶች |
+|---|--:|--:|--:|--:|
+| V(ADJ) | **-7.161** | -23.613 | -33.293 | -42.131 |
+| V(N) | -9.955 | **-16.588** (from ADJ) | -33.325 | **-32.751** (from VREL) |
+| V(VP) | -17.954 | -24.399 | -27.516 | -43.226 |
+| V(VREL) | -18.722 | -24.020 | **-26.071** (from N) | -43.747 |
+
+Termination picks N at word 4 (-32.751), and the backpointers give **ADJ N VREL N**. The hand trace gives the same path as the code, and the same scores on it
+(V1(ADJ) = -7.161, V2(N) = -16.588, V3(VREL) = -26.071, V4(N) = -32.751), so the code output matches the hand trace.
 
 ### 4.3 The tagger (`src/tag.py`, `src/gui.py`)
 
