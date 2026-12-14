@@ -97,7 +97,8 @@ tagged as words, end marks attached to words, tokens that contain spaces (multi-
 | Punctuation tagged as a word class: set to `PUNC` | 15 (N 3, V 3, NP 2, NPC 2, PREP 2, CONJ 1, NUMC 1, VREL 1) |
 | Missing tag set to `PUNC` (`።`) | 1 |
 
-Punctuation is kept as tokens with the tag `PUNC` (it carries sentence-boundary information). The tagset is not renamed or merged. Splitting
+Punctuation is kept as tokens with the tag `PUNC` (it carries sentence-boundary information). WIC itself tags the quote `"` and the hyphen `-` inconsistently
+(`"`: PUNC 318, N 6, NP 3; `-`: N 82, PUNC 57 in training); we kept WIC's original tags for them rather than guess which uses are punctuation. The tagset is not renamed or merged. Splitting
 multi-word tokens (about 2.6% of tokens) is the largest change to the corpus: the tagger splits new text on whitespace, so training tokens
 must match; the cost is that the tag of the whole phrase is copied to every part. Sentence boundaries follow the original end marks, and no
 transition is ever counted across two sentences.
@@ -111,7 +112,8 @@ transition is ever counted across two sentences.
 | Test | 107 | 853 | 21,819 | 7,432 | 29 |
 | Overall | 1,065 | 8,085 | 206,584 | 32,587 | 31 |
 
-Articles are shuffled with seed 42 and split 80 / 10 / 10, so no article contributes to more than one subset. The tags `INT` and `PREPC`
+Articles are shuffled with seed 42 and split 80 / 10 / 10, so no article contributes to more than one subset. Because news boilerplate repeats across articles, 12 of the 853 test sentences
+(and 8 of the 772 validation sentences) are word-for-word identical to a training sentence; we kept them, since the split is by article as the spec requires. The tags `INT` and `PREPC`
 occur only in training. 56.7% of the 28,356 training word types occur exactly once.
 
 ### 3.4 Tag inventory (`outputs/preprocessing/tag_inventory.tsv`)
@@ -141,6 +143,7 @@ P_α(w | t)  = (C(t, w) + α) / (C(t)     + α (|V| + 1))
 The +1 reserves probability for `<UNK>`. π is smoothed the same way. Every row of A and B sums to 1 (checked in `src/test_pipeline.py`).
 
 **Unknown words.** Training words with frequency <= k become `<UNK>`; at test time every word not in V is mapped to `<UNK>`. k is chosen from {1, 2}.
+Throughout this report *unknown* means *not in the vocabulary V*, i.e. never seen in training **or** seen at most k = 1 time; both are mapped to `<UNK>`.
 
 **Choosing alpha and k on validation only** (`outputs/tuning/validation_grid.csv`):
 
@@ -218,7 +221,8 @@ This captures attached prepositions and common suffixes. k and alpha are again c
 
 ### 5.1 WIC test evaluation (`outputs/evaluation/`, test set used once)
 
-Test set: 853 sentences, 21,819 tokens, 3,604 unknown tokens (16.5%).
+Test set: 853 sentences, 21,819 tokens, 3,604 unknown tokens (16.5%). *Unknown* means not in V (section 4.1): about 2,520 of these tokens
+were never seen in training and about 1,080 were seen exactly once. The Known / Unknown columns below use this definition.
 
 | System | Accuracy | Known | Unknown | Macro F1 | Weighted F1 |
 |---|--:|--:|--:|--:|--:|
@@ -228,8 +232,8 @@ Test set: 853 sentences, 21,819 tokens, 3,604 unknown tokens (16.5%).
 
 Without punctuation tokens (6.6% of the test set, tagged with F1 0.997) the required model's accuracy is 0.777.
 
-**Interpretation of the baseline comparison.** The spec says the difference shows how much the transition model adds. For the required model it adds very little: +0.13 points of
-accuracy, and the HMM is *worse* than the baseline on known words (0.885 against 0.893); its whole advantage is on unknown words (0.319 against 0.273). This holds even in the few test
+**Interpretation of the baseline comparison.** The spec says the difference shows how much the transition model adds. For the required model it adds nothing measurable: 0.7915 against 0.7902 (+0.13 points) is statistically
+indistinguishable from the baseline (McNemar test on the 21,819 paired test tokens: 897 tokens only the HMM gets right, 868 only the baseline, p = 0.51), and the HMM is *worse* than the baseline on known words (0.885 against 0.893); its whole advantage is on unknown words (0.319 against 0.273). This holds even in the few test
 sentences with no unknown word (0.883 against 0.898 on 776 tokens), so unknown neighbours are not the explanation. A plausible reason (not tested here) is that in this tagset the word form already
 fixes most of the tag, because prefixes such as `የ` and `በ` are part of the tag, so context adds little while the sparse 31 x 31 transition matrix and smoothed emissions add noise.
 The extension, which attacks the real weakness (unknown words), gains 5.5 points.
@@ -249,6 +253,8 @@ sampled, giving **1,000 sentences, 16,896 tokens** (selection counts are in `sel
 **Output.** `gpac_predictions.tsv` has the columns sentence id, word, predicted tag and an unknown flag (application; no accuracy can be computed from it alone).
 
 **Unknown words.** With WIC's exact spelling 43.0% of all tokens (46.6% of non-punctuation tokens) are unknown to the model; after folding traditional letters 39.6% (42.9% of non-punctuation tokens). On WIC test the figure is 16.5%.
+The GPAC tagging and the manual evaluation in 5.3 both use the folding tagger (`Tagger(fold=True)`: a word not in V is retried with WIC's spelling of the traditional letters),
+so 39.6% is the rate that applies to them; the WIC evaluation in 5.1 uses the plain tagger, because WIC text already uses WIC spelling.
 Most frequent unknown words (`gpac_unknown_words.tsv`): እኔ (13), ይል (12), እንዲህ (12), እኛ (9), ዓ (9), ም (9), ይመስላል (9), ብዬ (9), ለምን (8), አገራት (8), ተብሏል (8), ሥርዓት (8).
 
 ### 5.3 GPAC manual evaluation (kept separate from 5.2)
@@ -320,7 +326,7 @@ Only 3.6% of sentences (31 of 853) are tagged entirely correctly; 94% contain at
 
 ## 6. Conclusion
 
-**Findings.** A first-order HMM with add-alpha smoothing reaches 79.2% token accuracy on WIC test (77.7% without punctuation), but is only 0.13 points better than a most-frequent-tag baseline and is worse on known words.
+**Findings.** A first-order HMM with add-alpha smoothing reaches 79.2% token accuracy on WIC test (77.7% without punctuation), which is statistically indistinguishable from a most-frequent-tag baseline (79.0%; McNemar p = 0.51), and it is worse on known words.
 Unknown words (16.5% of test tokens, 43% of GPAC tokens) are the main problem and account for 54% of the errors; a simple unknown-word model based on first and last letters raises accuracy to 84.7% and unknown-word accuracy from 32% to 65%.
 The most common remaining errors are between a tag and its attached-preposition variant, and rare fused tags are almost never tagged correctly. The Viterbi implementation is verified against brute force, and the whole pipeline is reproducible with one command.
 

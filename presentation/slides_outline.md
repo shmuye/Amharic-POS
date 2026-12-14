@@ -8,7 +8,7 @@ between members so everyone speaks.
 
 ## Slides
 
-**1. Title.** Amharic POS tagging with a first-order HMM and Viterbi. Team members, course, date.
+**1. Title.** Amharic POS tagging with a first-order HMM and Viterbi. Team members with IDs (Abiy Hailu, Dame Abera, Kaku Amsalu, Shmuye Ayalneh, Yamlak Negash), course, date.
 
 **2. Problem and why it matters.** Tag every word with its category. Used by parsing, NER, MT, search. Amharic is morphologically rich: prepositions and conjunctions attach to words
 (`የቤት`), so many word forms are rare. Example sentence with tags (`ልዩ ዞኑ ያስገነባቸው ፕሮጀክቶች`: ADJ N VREL N).
@@ -25,7 +25,7 @@ Speaker note: first-order = a tag depends only on the previous tag; output indep
 Verified against brute force on 300 random models.
 
 **7. Worked example (live).** Open `outputs/viterbi/worked_example.txt` and walk through the 4-word sentence: V after initialisation, one recursion step, the backpointers, the backtrack. Say that the code output
-matches the hand trace. (Insert the group's own hand calculation here.)
+matches the hand trace. The hand trace over four tags is in `report/hand_trace.md`.
 
 **8. Live demo of the tagger.** `python src/gui.py` (or `python src/tag.py`). Tag 2 sentences that are not in WIC, one with an unknown word marked `<UNK>`. Then switch to the extension model and show the difference. See `demo_script.md`.
 
@@ -35,7 +35,7 @@ and why (the word form already fixes most of the tag; see report 5.1). Best and 
 **10. Confusions and error analysis.** The top confusions are N and NP (381, 323): 29.5% of errors differ only by the attached preposition. Error causes: unknown words 53.9%, ambiguous words 26.1%, attachment 10.1%, context override 6.0%.
 Only 3.6% of sentences are completely correct.
 
-**11. GPAC.** 1,000 sentences tagged (`outputs/gpac/gpac_predictions.tsv`): application. 43.0% of tokens are unknown (16.5% on WIC): domain shift. Manual sample: 25 sentences, two annotators, agreement and accuracy **[fill in after annotation]**.
+**11. GPAC.** 1,000 sentences tagged (`outputs/gpac/gpac_predictions.tsv`): application. 43.0% of tokens are unknown (16.5% on WIC): domain shift. Manual sample: 25 sentences, two annotators, agreement 80.5% (kappa 0.764); tagger accuracy 0.608, macro F1 0.425 (known words 0.887, unknown 0.276). GPAC uses the letter-folding tagger (39.6% unknown).
 
 **12. Improvements and conclusion.** Unknown-word classes (done: +5.5 points); morphological segmentation; second-order HMM; CRF or neural taggers. One command reproduces everything: `python run_all.py`. Thank you / questions.
 

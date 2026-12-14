@@ -116,6 +116,9 @@ def main():
     textbox(slide, 0.9, 4.2, 11.5, 1.2, ["Supervised tagger trained on WIC, applied to GPAC",
                                          "NLP Assignment 2 · AAU School of Information Technology and Engineering · December 2026"],
             size=22, color=RGBColor(0xCF, 0xE8, 0xE5))
+    textbox(slide, 0.9, 5.6, 11.5, 1.2, ["Abiy Hailu (UGR/8730/15) · Dame Abera (UGR/0123/15) · Kaku Amsalu (UGR/3710/15)",
+                                         "Shmuye Ayalneh (UGR/7284/15) · Yamlak Negash (UGR/2910/15)"],
+            size=16, color=WHITE)
     slide.notes_slide.notes_text_frame.text = "Introduce the team and the goal: tag Amharic text with a hidden Markov model whose Viterbi decoder is written from scratch."
 
     # 2. Problem ----------------------------------------------------------------------------------
@@ -142,7 +145,7 @@ def main():
     textbox(slide, 0.6, 4.3, 12.1, 2.6, ["Split by article (seed 42): no article contributes to more than one subset",
                                          "Every cleaning decision is logged with its count (5,418 multi-word tokens split; 42 words wrongly tagged PUNC dropped)",
                                          "Tagset kept as in WIC; punctuation kept as PUNC tokens; no transition counted across sentences",
-                                         "GPAC: 1 GB without tags; 1,000 sentences tagged, 25 to be tagged by hand"], size=18, bullet=True)
+                                         "GPAC: 1 GB without tags; 1,000 sentences tagged automatically, 25 tagged by hand by two annotators"], size=18, bullet=True)
 
     # 4. The HMM ----------------------------------------------------------------------------------
     slide = new_slide(prs, "The model: tags are hidden states, words are observations",
@@ -183,7 +186,7 @@ def main():
     # 7. Worked example ---------------------------------------------------------------------------
     slide = new_slide(prs, "Worked example (4 words, all known)",
                       "Open outputs/viterbi/worked_example.txt. Walk through: V after initialisation, one recursion step, the backpointers and the backtrack. Say that the code output matches the hand trace. "
-                      "Insert the group's own hand calculation here.")
+                      "The hand trace in report/hand_trace.md repeats this over four tags (ADJ, N, VP, VREL) with values rounded to 3 decimals and gives the same path and the same scores on it.")
     textbox(slide, 0.6, 1.3, 12.1, 0.7, ["ልዩ  ዞኑ  ያስገነባቸው  ፕሮጀክቶች"], size=28, bold=True, color=TEAL)
     table(slide, ["Step", "Values"],
           [["Initialisation", "V₁(ADJ) = log π(ADJ) + log B(ADJ, ልዩ) = -3.407 - 3.754 = -7.161"],
@@ -208,7 +211,7 @@ def main():
 
     # 9. Results ----------------------------------------------------------------------------------
     slide = new_slide(prs, "Results on the WIC test set (used once)",
-                      "The required HMM is only 0.13 points better than the most-frequent-tag baseline and is worse on known words; all of its advantage is on unknown words. "
+                      "The required HMM (0.7915) and the most-frequent-tag baseline (0.7902) are statistically tied (McNemar test on paired test tokens, p = 0.51), and the HMM is worse on known words; all of its advantage is on unknown words. "
                       "A likely reason: the word form already fixes most of the tag, because prefixes are part of the tag, so context adds little. The extension attacks the real weakness, unknown words (16.5% of test tokens), and gains 5.5 points.")
     data = CategoryChartData()
     data.categories = ["Accuracy", "Known words", "Unknown words", "Macro F1"]
@@ -232,7 +235,7 @@ def main():
         series.format.fill.solid()
         series.format.fill.fore_color.rgb = color
     textbox(slide, 9.0, 1.5, 4.0, 5.2, ["Test: 853 sentences, 21,819 tokens, 16.5% unknown",
-                                        "The transition model adds almost nothing to the required model (+0.13 points) and is worse on known words",
+                                        "HMM vs baseline: +0.13 points, a statistical tie (McNemar p = 0.51); the HMM is worse on known words",
                                         "Unknown words are the weak spot; classes by first and last letter add 5.5 points",
                                         "Best tags: PUNC 0.997, PREP 0.90, N 0.87. Worst: NUMC, NUMPC, PRONPC 0.00"], size=16, bullet=True)
 
@@ -250,14 +253,15 @@ def main():
 
     # 11. GPAC ------------------------------------------------------------------------------------
     slide = new_slide(prs, "GPAC: application and manual check (kept separate)",
-                      "Application: 1,000 sentences from 200 seeded random chunks of the 1 GB file, saved with sentence id, word and predicted tag. 43.0% of tokens are unknown to the model against 16.5% on WIC: domain shift. "
-                      "Evaluation: 25 sentences tagged independently by two annotators; fill in agreement and accuracy after the annotation is done.")
+                      "Application: 1,000 sentences from 200 seeded random chunks of the 1 GB file, saved with sentence id, word and predicted tag. 39.6% of tokens are unknown to the tagger used for GPAC (it folds traditional letters to WIC spelling; 43.0% without folding) against 16.5% on WIC: domain shift. "
+                      "Evaluation: 25 sentences tagged independently by two annotators; agreement 80.5% of words, Cohen's kappa 0.764; the 59 disagreements were settled against WIC's conventions (adjudication_log.tsv). "
+                      "Tagger on the gold sample: accuracy 0.608, known words 0.887 (same as WIC), unknown words 0.276, macro F1 0.425. The drop is almost entirely unknown words.")
     table(slide, ["", "Application (automatic)", "Evaluation (manual sample)"],
           [["Sentences", "1,000 (16,896 tokens)", "25 (342 tokens)"],
            ["Output", "gpac_predictions.tsv", "gold.tsv, manual_eval_results.csv"],
-           ["Unknown tokens", "43.0% (39.6% after letter folding)", "to be reported"],
-           ["Accuracy / macro F1", "cannot be computed without tags", "to be filled in after annotation"],
-           ["Agreement (kappa)", "–", "to be filled in after annotation"]],
+           ["Unknown tokens", "39.6% with letter folding (43.0% without)", "45.6% (156 of 342)"],
+           ["Accuracy / macro F1", "cannot be computed without tags", "0.608 / 0.425 (known 0.887, unknown 0.276)"],
+           ["Agreement (kappa)", "–", "80.5% of words, kappa 0.764"]],
           0.6, 1.5, 12.1, col_widths=[2.8, 4.6, 4.7], size=18, row_height=0.6)
     textbox(slide, 0.6, 5.3, 12.1, 1.6, ["Most frequent unknown words: እኔ (13), ይል (12), እንዲህ (12), እኛ (9), ይመስላል (9), ብዬ (9), ለምን (8)",
                                          "Pronouns, question words and spoken forms are rare in WIC's news text"], size=16, bullet=True)
@@ -266,7 +270,7 @@ def main():
     slide = new_slide(prs, "Improvements and conclusion",
                       "One command reproduces everything: python run_all.py. Done: unknown-word classes (+5.5 points on test, chosen on validation). Next: morphological segmentation, second-order HMM, CRF or neural taggers, "
                       "more annotated data for rare tags and other domains.")
-    textbox(slide, 0.6, 1.4, 12.1, 5.5, ["79.2% accuracy with the required HMM (77.7% without punctuation); only 0.13 points above the baseline",
+    textbox(slide, 0.6, 1.4, 12.1, 5.5, ["79.2% accuracy with the required HMM (77.7% without punctuation); statistically tied with the baseline (p = 0.51)",
                                          "Unknown words cause 54% of the errors; a first-and-last-letter model lifts accuracy to 84.7%",
                                          "Next: morphological segmentation, second-order HMM, CRF or neural tagger, more annotated data",
                                          "Verified Viterbi (brute force), log-space decoding, fixed seeds",
