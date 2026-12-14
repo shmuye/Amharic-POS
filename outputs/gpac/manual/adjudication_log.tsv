@@ -1,0 +1,60 @@
+row	sentence_id	word	tag_A	tag_B	final_tag	source	reason
+7	35	የዋጥክ	VP	V	VREL	judgement (neither)	የ- + past verb = relative clause ('who swallowed'); WIC: የገባ VREL
+27	63	ልትከልበት	VP	V	VP	judgement (A)	ል- purposive prefix on verb; WIC ልት- verbs: VP
+33	100	በሌሎቹ	NP	PRONP	PRONP	judgement (B)	WIC: በሌሎ- forms PRONP 16, PRON 10, NP 9
+34	100	የሚኖር	VREL	V	VREL	judgement (A)	WIC: የሚ- words VREL 2057 of ~2800; word itself VREL 1
+35	100	ከሆነ	V	VP	VP	WIC majority (>=2 examples)	
+44	176	የቅርብ	ADJ	ADJP	ADJP	WIC majority (>=2 examples)	
+57	190	የሚያመለክተው	VREL	V	VREL	judgement (A)	WIC: የሚ- words mostly VREL
+64	190	የሚያዛባ	VREL	V	VREL	judgement (A)	WIC: የሚ- words mostly VREL
+66	190	አለመፈጸማቸውን	VN	V	VN	judgement (A)	verbal noun (negated መ- form 'not having carried out')
+67	190	እንደሆነም	V	VPC	VPC	judgement (B)	WIC: እንደሆነም VP 10, VPC 8; -ም conjunction attached
+72	221	የተዘጋጀው	VREL	V	VREL	WIC majority (>=2 examples)	
+74	221	በመጀመርያ	NP	NUMP	NP	judgement (A)	WIC spelling variant በመጀመሪያ: NP 9
+77	221	ሲይዝ	V	VC	VP	judgement (neither)	WIC: ሲ- verbs VP 693 vs V 54; no conjunction attached
+85	266	መሆናቸውን	VN	V	VN	WIC majority (>=2 examples)	
+86	266	የሚያረጋግጥ	VREL	V	VREL	judgement (A)	WIC: የሚ- words mostly VREL; word itself VREL 1
+90	266	እንደማያምን	V	VP	VP	judgement (B)	WIC: እንዳ-/እንደ- verbs VP 620
+95	281	ሲያደርግ	V	VC	VP	judgement (neither)	WIC: ሲያደርግ VP 5, V 3
+96	281	የራሱ	PRON	PRONP	PRONP	WIC majority (>=2 examples)	
+104	294	እከሌ	N	PRON	PRON	judgement (B)	indefinite pronoun 'so-and-so'
+105	294	በተወለደ	V	VP	VP	judgement (B)	WIC: በተ- verbs VP 910
+115	317	ካላገኘናት	VPC	VP	VP	judgement (B)	WIC: ካ- verbs VP 263; no conjunction attached
+126	502	ከተቀላቀሉ	V	VP	VP	judgement (B)	WIC: ከተ- verbs VP 271
+128	502	አስርት	N	NUMCR	NUMCR	WIC majority (>=2 examples)	
+130	502	በኋላ	NP	PREP	PREP	WIC majority (>=2 examples)	
+132	502	የበቁት	VREL	V	VREL	WIC majority (>=2 examples)	
+160	633	ያልታመንን	VREL	V	VREL	judgement (A)	WIC: ያል- words VREL 204
+167	633	መሻሻል	VN	N	VN	WIC majority (>=2 examples)	
+169	633	የምንሆነው	VREL	V	VREL	judgement (A)	relative verb የም- + -ው ('that we become')
+182	641	ማለት	VN	V	VN	WIC majority (>=2 examples)	
+190	670	የነበረውን	VREL	V	VREL	WIC majority (>=2 examples)	
+191	670	እንዳስታወሱን	V	VP	VP	judgement (B)	WIC: እንዳ- verbs VP 620
+200	670	የተጀመረው	VREL	V	VREL	WIC majority (>=2 examples)	
+205	729	ኦርቶዶክስ	ADJ	N	N	WIC majority (>=2 examples)	
+207	729	ያላቸው	VREL	V	VREL	WIC majority (>=2 examples)	
+211	729	ዓ.ም	UNC	N	N	judgement (B)	WIC writes it አ.ም: N 146
+222	732	መሄድ	VN	V	VN	WIC majority (>=2 examples)	
+224	732	ለምን	ADV	PRONP	ADV	judgement (A)	WIC: ለምን ADV 1 ('why')
+233	759	የደላቸው	VREL	V	VREL	judgement (A)	relative verb የ- ('who are well off')
+239	759	አጅሬ	INT	N	N	judgement (B)	form of address ('that fellow'), noun
+249	769	የሚሆን	VREL	V	VREL	WIC majority (>=2 examples)	
+251	769	እንድዘፍን	V	VP	VP	judgement (B)	WIC: እንድ- verbs VP 23
+253	769	የምፈልገውን	VREL	V	VREL	judgement (A)	relative verb የም- + -ውን ('that I want')
+263	826	ከሚማቅቁ	VREL	VP	VP	judgement (B)	WIC: ከሚ- words VP 172, VREL 3
+266	826	አንዱ	PRON	NUMCR	NUMCR	WIC majority (>=2 examples)	
+269	826	አንዷ	PRON	NUMCR	NUMCR	WIC majority (>=2 examples)	
+284	858	እንደዚህ	ADV	PRONP	PRONP	judgement (B)	እንደ + pronoun ዚህ ('like this')
+285	858	ያሉ	VREL	V	VREL	WIC majority (>=2 examples)	
+290	858	እኮ	INT	ADV	ADV	judgement (B)	emphatic discourse particle; ADV over INT
+292	858	ቢገኝ	V	VC	VP	judgement (neither)	WIC: ቢ- verbs VP 150; word itself VP 1; no conjunction
+297	914	ያቆየንና	VPC	VC	VPC	judgement (A)	WIC: ያ-...-ንና forms VPC 4
+302	914	ነውና	V	VC	VC	judgement (B)	ነው + -ና conjunction, no prefix
+304	914	ከፈቀደ	V	VP	VP	judgement (B)	WIC: ከፈቀደ VP 1; ከ- verbs VP
+308	914	ካቆምኩበት	V	VP	VP	judgement (B)	WIC: ካ- verbs VP 263
+310	914	የታዘብኩትን	VREL	V	VREL	judgement (A)	relative verb የ- + -ኩትን ('that I observed')
+317	960	ማለት	VN	V	VN	WIC majority (>=2 examples)	
+323	960	የሚያደርጉት	VREL	V	VREL	WIC majority (>=2 examples)	
+327	960	የሚያሳየው	VREL	V	VREL	WIC majority (>=2 examples)	
+330	960	መሆኑን	VN	V	VN	WIC majority (>=2 examples)	
+335	989	ብዙዎቹ	PRON	ADJ	ADJ	judgement (B)	modifies ዎልደንሳውያን ('many Waldensians'); WIC ብዙ- ADJ 32

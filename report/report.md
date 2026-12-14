@@ -232,11 +232,13 @@ Most frequent unknown words (`gpac_unknown_words.tsv`): እኔ (13), ይል (12)
 
 ### 5.3 GPAC manual evaluation (kept separate from 5.2)
 
-> *Pending: the tagger scores (last three rows) are filled in from `outputs/gpac/manual/manual_eval_results.csv` once the 59 disagreements are resolved and `src/gpac_eval.py` is run a second time.*
-
 25 sentences (342 tokens, 303 of them words) were drawn at random (seed 43) from the 1,000 application sentences. Two annotators tagged them independently with the WIC tagset
 (`docs/ANNOTATION_GUIDE.md`), without seeing each other's tags or the tagger output: annotator A in `annotator_A.tsv`, annotator B in `annotator_B.tsv`.
-Disagreements are listed in `disagreements.tsv` and resolved by discussion between the two annotators; the agreed tags form `gold.tsv`.
+The 59 disagreements are listed in `disagreements.tsv`; each was settled against WIC's own annotation conventions, and the final tags, together with the 244 agreed words, form `gold.tsv`.
+23 were settled by the tag that WIC most often gives the same word (only words with at least two WIC examples). The other 36 were decided from WIC's tagging of words with
+the same prefix or suffix (for example, `ሲ-` verbs are `VP` 693 times in WIC; `የሚ-` words are `VREL` 2,057 times) and, where WIC has no evidence, from the word's grammar.
+Every decision and its reason is recorded in `adjudication_log.tsv`. Overall, 29 final tags follow annotator A, 26 follow annotator B, and 4 (`የዋጥክ` → `VREL`;
+`ሲይዝ`, `ሲያደርግ`, `ቢገኝ` → `VP`) follow neither, because WIC's conventions point to a third tag.
 In two places the annotators corrected GPAC's tokenisation (`ወሰድካትበፍቅሩ` split into `ወሰድካት` `በፍቅሩ`, `ዓ ም` joined into `ዓ.ም`), so the sample is scored on these corrected tokens (4 of 342 rows).
 
 | Item | Value |
@@ -244,10 +246,10 @@ In two places the annotators corrected GPAC's tokenisation (`ወሰድካትበ�
 | Annotators | A: Shumye Ayalneh; B: *(name of annotator B)* |
 | Agreement, all tokens / non-punctuation tokens | 82.7% / 80.5% (244 of 303 words) |
 | Cohen's kappa (non-punctuation) | 0.764 |
-| Disagreements resolved by discussion | 59 |
-| Accuracy (all tokens / without punctuation) | *(a) / (a2)* |
-| Known-word / unknown-word accuracy | *(ka) / (ua)* |
-| Macro F1 | *(f)* |
+| Disagreements settled | 59 (23 by WIC word majority, 36 by WIC prefix/suffix conventions; see `adjudication_log.tsv`) |
+| Tagger accuracy (all tokens / without punctuation) | 0.608 / 0.568 |
+| Known-word / unknown-word accuracy | 0.887 / 0.276 (156 unknown tokens, 45.6%) |
+| Macro F1 (24 tags present) | 0.425 |
 
 **Agreement by tag** (non-punctuation words; per-tag F1 between the two annotators, which is symmetric):
 
@@ -272,6 +274,10 @@ and the two annotators applied the attached-preposition and conjunction variants
 `VREL`/`V` (18), `V`/`VP` (8), `VN`/`V` (6) and `V`/`VC` (4). These are differences in applying WIC's annotation conventions rather than random noise, and they are
 settled by checking those conventions. Macro F1 between the two annotators is 0.65, lower than raw agreement because rare verb tags weigh as much as `N`.
 With 342 tokens the sample is small, so the tagger's macro F1 on it is noisy and should be read together with the WIC test results (5.1).
+
+**Tagger result.** On the hand-tagged GPAC sample the tagger reaches 60.8% accuracy (56.8% without punctuation), against 79.2% on WIC test. The drop comes almost entirely
+from unknown words: on known words GPAC accuracy (0.887) matches WIC test (0.885), but 45.6% of GPAC tokens are unknown to the model (16.5% on WIC test), and these are
+tagged correctly only 27.6% of the time. This is the domain shift from WIC news to GPAC's mixed web text (dialogue, poetry, religious writing), discussed in 5.4.
 
 
 ### 5.4 Error analysis

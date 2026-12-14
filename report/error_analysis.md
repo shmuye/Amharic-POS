@@ -118,7 +118,7 @@ Attachment confusions (gold and predicted tag differ only in an attached preposi
 
 ## 4. GPAC errors
 
-147 tokens of the manual GPAC sample are tagged differently from the gold tags. Examples:
+134 tokens of the manual GPAC sample are tagged differently from the gold tags. Examples:
 
 | Sentence | Word | Gold | Predicted | Unknown |
 |---|---|---|---|---|

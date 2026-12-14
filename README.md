@@ -74,7 +74,7 @@ manual GPAC tagging.
 
 16.5% of test tokens are unknown words. GPAC: 43.0% of tokens in the 1,000-sentence sample are unknown to the required model.
 The required HMM is only marginally better than the baseline overall and is worse on known words; the report discusses why.
-Manual GPAC accuracy appears after the manual sample has been tagged (see below).
+Manual GPAC sample (25 sentences, two annotators, Cohen's kappa 0.764): accuracy 0.608, known words 0.887, unknown words 0.276, macro F1 0.425.
 
 ## Manual GPAC evaluation (task 6, evaluation part)
 
