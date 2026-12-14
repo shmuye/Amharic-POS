@@ -1,0 +1,52 @@
+
+[1/10] Check Viterbi against brute force
+----------------------------------------------------------------------
+OK: Viterbi found the best score on 300 random models.
+(took 1 s)
+
+[2/10] Task 1: preprocess WIC and split by article
+----------------------------------------------------------------------
+Seed: 42
+      subset    articles   sentences      tokens  word_types        tags
+       train         852        6460      165063       28356          31
+         val         106         772       19702        7016          29
+        test         107         853       21819        7432          29
+     overall        1065        8085      206584       32587          31
+
+Preprocessing rules applied:
+      33  empty token or tag: dropped
+       4  end mark attached to word: split off
+      15  missing tag: set NUMCR
+       1  missing tag: set PUNC
+    5418  multi-word token: split, tag copied to each word
+       1  punctuation tagged CONJ: set PUNC
+       3  punctuation tagged N: set PUNC
+       2  punctuation tagged NP: set PUNC
+       2  punctuation tagged NPC: set PUNC
+       1  punctuation tagged NUMC: set PUNC
+       2  punctuation tagged PREP: set PUNC
+       3  punctuation tagged V: set PUNC
+       1  punctuation tagged VREL: set PUNC
+       8  stray end mark with no words: dropped
+      42  text tagged PUNC: dropped
+      16  text tagged PUNC: text dropped, end mark kept
+(took 1 s)
+
+[3/10] Task 2: choose alpha and k on validation, train the final model
+----------------------------------------------------------------------
+k=1 alpha=1     val accuracy=0.7612  known=0.8560  unknown=0.2955  unknown share=0.1690
+k=1 alpha=0.1   val accuracy=0.7907  known=0.8893  unknown=0.3060  unknown share=0.1690
+k=1 alpha=0.01  val accuracy=0.7935  known=0.8923  unknown=0.3081  unknown share=0.1690
+k=2 alpha=1     val accuracy=0.7543  known=0.8709  unknown=0.2974  unknown share=0.2033
+k=2 alpha=0.1   val accuracy=0.7763  known=0.8952  unknown=0.3104  unknown share=0.2033
+k=2 alpha=0.01  val accuracy=0.7783  known=0.8970  unknown=0.3134  unknown share=0.2033
+
+Best on validation: k=1, alpha=0.01 (accuracy 0.7935)
+Saved final model to models/ and tables to outputs/parameters/
+(took 3 s)
+
+[4/10] Task 3: worked example, underflow demo, sample tagging
+----------------------------------------------------------------------
+No suitable sentence found; pass one with --sentence
+(took 1 s)
+FAILED: Task 3: worked example, underflow demo, sample tagging

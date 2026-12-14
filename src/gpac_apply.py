@@ -134,7 +134,11 @@ def write_manual_files(tagger, sentences):
         for i in picked:
             f.write(f"{i}\t{' '.join(sentences[i - 1])}\n")
     for annotator in ("A", "B"):
-        with open(MANUAL_DIR / f"annotator_{annotator}.tsv", "w", encoding="utf-8") as f:
+        path = MANUAL_DIR / f"annotator_{annotator}.tsv"
+        if path.exists():      # never overwrite tags a person has already entered
+            log(f"Keeping the existing {path.name} (not overwritten)")
+            continue
+        with open(path, "w", encoding="utf-8") as f:
             f.write("sentence_id\tword\tgold_tag\n")
             for i in picked:
                 for word in sentences[i - 1]:

@@ -1,0 +1,9 @@
+metric,value
+sentences,25
+tokens,342
+accuracy,0.5702
+accuracy_without_punctuation,0.5248
+known_word_accuracy,0.8333
+unknown_word_accuracy,0.2564
+unknown_tokens,156
+macro_f1,0.3490

@@ -1,0 +1,111 @@
+##### wic_test: 4549 errors #####
+
+--- tokenisation / preprocessing (one-letter token) (19 errors) ---
+Sentence: የፋብሪካው ስራ አስኪያጁ ተወካይ አቶ ሽመልስ ጎሹ ትናንት በጽህፈት ቤታቸው በሰጡት መግለጫ ትርፉ ሊገኝ የቻለው በ1993 የምርት ዘመን 710 [[ሺ]] 100 ኩንታል ስኳር ለማምረት ታቅዶ ፤ 712 ሺ 445 ኩንታል ስኳር ተመርቶ ለገበያ በመቅረቡ ነው ።
+  word: ሺ   gold: N   predicted: NUMCR   cause: tokenisation / preprocessing (one-letter token)
+Sentence: በውጪ የሚኖሩ ኢትዮጵያዊያን 260 [[ሺ]] የሚጠጋ ዶላር ለገሱ ።
+  word: ሺ   gold: NUMCR   predicted: NUMP   cause: tokenisation / preprocessing (one-letter token)
+Sentence: በአፋር ክልል የትምህርት እድል ያላገኙ ከ16 [[ሺ]] የሚበልጡ ልጆችን ወደ ትምህርት ገበታ ማምጣት መቻሉን የክልሉ ትምህርት ቢሮ አስታወቀ ።
+  word: ሺ   gold: NUMCR   predicted: NUMP   cause: tokenisation / preprocessing (one-letter token)
+
+--- unknown word (2452 errors) ---
+Sentence: ብእእነታቸው ትናንት በጅማ ዩኒቨርስቲ ተገኝተው ለዩኒቨርስቲውና ለእርሻ ኮሌጅ መምህራን ፣ ተማሪዎችና ሌሎች ማሀበረሰብ አባላት እንዳሳሰቡት [[የዩኒቨርስቲና]] ኮሌጅ ማሀበረሰብ አባላት በጥበባቸው ተመርምረውና ተምረው ሃገርና ወገን መጥቀም የሚችሉት በቅድሚያ ራሳቸውን ከኤድስ ከጠበቁ እንደሆነ ብቻ ነው ።
+  word: የዩኒቨርስቲና   gold: NPC   predicted: NP   cause: unknown word
+Sentence: በቅርቡ በአማራ ክልል የሰሜን ወሎ ዞን ግብርና መምሪያ በሶስት ወረዳዎች የተከሰተውን የአፍሪካ የጋማ ከብቶች በሽታ ለመከላከል 10 ሺ ከብቶችን ለማስከተብ የሚያስችል የክትባት መድሃኒት [[ተይቆ]] ምላሽ ማጣቱን መግለጹ ይታወሳል ።
+  word: ተይቆ   gold: V   predicted: NP   cause: unknown word
+Sentence: እንዲሁም አርትራ እስከ ዛሬ ድረስ በጸጥታው ቀጣና ውስጥ ያሰማራችውን [[የሚሊሻና]] የፖሊስ ሃይሏን መጠን ለተመድ የኢትዮ-ኤርትራ ተልእኮ እንድታሳውቅ በተደጋጋሚ ለተጠየቀችው ትያቄ መልስ አለመስጠቷንና በቀጣይ እንድታሳውቅ አዛዡ መጠየቃቸውን ቢሮው አያይዞ ገልጿል ።
+  word: የሚሊሻና   gold: NPC   predicted: N   cause: unknown word
+
+--- rare gold tag (39 errors) ---
+Sentence: [[ቀሪዎቹም]] በወንጪ ፣ ሶርና ወለጋ ፏፏቴዎች የመዝናኛና የቱሪዝም እንቅስቃሴ ለማስፋፋት ዝግጅታቸውን እንዳጠናቀቁ ሃላፊው አስረድተው ፤ ባለሀብቶች በመስኩ ለመሰማራት በሚያደርጉት ጥረት ቢሮው አስፈላጊውን ድጋፍ እንደሚያደርግ መግለጻቸውን ዋልታ እንፎርሜሽን ማእከል ዘግቧል ።
+  word: ቀሪዎቹም   gold: UNC   predicted: NC   cause: rare gold tag
+Sentence: በተለይም ከቫይረሱ ጋ የሚኖሩ ሴቶች ድጋፍ የሚያገኙበትና ወላጅ አልባ ህጻናት በቤታቸው የሚረዱበት ሁኔታ ለማመቻቸት እቅድ መነደፉን ተቁመው ፤ [[ለዚህም]] እድሮችና ማሀበራትን እንዲሁም መንግስታዊና መንግስታዊ ያልሆኑ ድርጅቶችን ለማሳተፍ ትረት እንደሚደረግ አስታውቀዋል ።
+  word: ለዚህም   gold: PRONPC   predicted: PRON   cause: rare gold tag
+Sentence: የኦሮሚያ ክልል ንግድ ፣ እንዱስትሪና ቱሪዝም ቢሮ ሃላፊ አቶ አፈንዲ እብራሂም የአለም ቱሪዝም ቀን ለ4ኛ ጊዜ በክልል ደረጃ ትናንት በአምቦ ከተማ በተከበረበት ወቅት እንደገለጹት ቢሮው ባለፉት 3 አመታት 400 ሺ ብር በሚበልጥ ወጪ በምስራቅ ሸዋ ፣ አምቦ ፣ ምስራቅ ወለጋና እሉባቡር ዞኖች 23 አዋጭነት [[ያላቸውን]] የቱሪስት መስህቦች አስጠንቷል ።
+  word: ያላቸውን   gold: UNC   predicted: VREL   cause: rare gold tag
+
+--- ambiguous known word (1819 errors) ---
+Sentence: በአፋር ክልል በሆስፒታሎችና ቴና ታቢያዎች ይሰጥ የነበረውን " ዶትስ " የተባለው አዲሱ የሳንባ በሽታ ህክምና ለሀብረተሰቡ ቅርበት ባላቸው ክሊኒኮችና ቴና ኬላዎች አማካይነት ለመስጠት [[መዘጋጀቱን]] የክልሉ ቴና ቢሮ አስታወቀ ።
+  word: መዘጋጀቱን   gold: VP   predicted: VN   cause: ambiguous known word
+Sentence: የኤች አይቪ ኤድስ ስርጭትን [[ለመከላከል]] የተደረገው ጥረት ግቡን ያልመታው ሁሉም ሀብረተሰብ ስለበሽታው አስከፊነት ጥልቅ ግንዛቤ ባለመኖሩና የተሰጠው ትኩረት አናሳ መሆኑ ነው ያሉት ፓትሪያርኩ የኢትዮጵያ ተዋህዶ ቤተክርስትያን ልዩ ትኩረት ሰጥታ ሃገር አቀፍ ዘመቻ እያደረገች መሆኗን አስታውቀዋል ።
+  word: ለመከላከል   gold: VP   predicted: NP   cause: ambiguous known word
+Sentence: በኮሚሽኑ የፕላንና መንግስታዊ ያልሆነ ድርጅት ማስተባበሪያ ቡድን መሪ ተወካይ አቶ ከበደ በየነ ዛሬ እንደገለጹት ኮሚሽኑ ባለፈው ሳምንት ውስጥ ከድርጅቱ ጋ ስምምነቱን የተፈራረመው 11ዱም ዞኖች በአነስተኛ [[የእጅ]] ሙያ ላይ ለተሰማሩ 3ሺ 980 ባለሙያዎችና ነጋዴዎች የሂሳብ አሰራርና የንግድ አመራር ስልጠና ለመስጠት ነው ።
+  word: የእጅ   gold: ADJP   predicted: NP   cause: ambiguous known word
+
+--- known word with a single training tag (220 errors) ---
+Sentence: በባህርዳር ፣ ሰመን ጎንደር ፣ ደቡብ ወሎ ዋግ በስምምነቱ ስነ - ስራት ላይም የክልሉ [[አደጋ]] መከላከል ዝግጁነት ኮሚሽን ተወካዩ አቶ አደራው ዳኘውና ከድርጅቱ በኩል ሚስስ ሲሊቨ ጋሮጃ መገኘታቸውን የቡድን መሪው ተወካይን ጠቅሶ ዋልታ እንፎርሜሽን ማእከል ዘግቧል ።
+  word: አደጋ   gold: ADJ   predicted: N   cause: known word with a single training tag
+Sentence: በጉዞ ፕሮግራሙም በክልሉ ከሚገኙ መንግስታዊ መስሪያ ቤቶች የተውጣጡ የስራ ሃላፊዎች ፣ ጥሪ [[የተደረገላቸው]] እንግዶችና የተለያዩ የሀብረተሰብ ክፍሎች መሳተፋቸውን ዋልታ እንፎርሜሽን ማእከል ዘግቧል ።
+  word: የተደረገላቸው   gold: VP   predicted: VREL   cause: known word with a single training tag
+Sentence: በመሆኑም ባለፉት ዘጠኝ አመታት የብር የውጭ ምንዛሪ ተመን ከገበያ ሁኔታ ጋር [[ለማስተካከል]] በተወሰዱት እርምጃዎች በኦፌሴላዊና በጥቁር ገበያ መካከል ያለው ልዩነት ማጥበቡንና የውጪ ምርቶችን ተወዳዳሪነትን ብቃት ለማሳደግ ማገዙን አመልክተዋል ።
+  word: ለማስተካከል   gold: VP   predicted: NP   cause: known word with a single training tag
+
+--- examples of the most frequent confusions ---
+N -> NP (381 times)
+  ይሁንና [[ዩኒቨርሲቲውን]] ለማስፋፋት እየተገነቡ ያሉት ህንጻዎች ሙሉ በሙሉ ባለመጠናቀቃቸው ተማሪዎቹ የመጀመሪያውን መንፈቃመት ትምህርት በአዲስ አበባ ዩኒቨርሲቲ ተከታትለው በሁለተኛው መንፈቅ አመት ወደ ዩኒቨርስቲው እንደሚገቡ አቶ አብዲ ገልጸዋል ።
+    word: ዩኒቨርሲቲውን  (unknown word)
+  ይሁንና በሀብረተሰቡ ዘንድ የመድሃኒት አያያዝና አጠቃቀም ጉድለት ፣ ያለባለሙያ ትእዛዝ ከችርቻሮ መደብሮች መድሃኒት ገዝቶ መጠቀም ፣ ህሙማን [[ህመሙ]] ሲሻላቸው የሚጠቀሙትን መድሃኒት ሳያልቅ ማቋረጥና ለሌላ ሰው አሳልፎ መስጠት የሚታዩ ችግሮች እንደሆኑ ተቁመዋል ።
+    word: ህመሙ  (unknown word)
+NP -> N (323 times)
+  ቡሪ አካባቢ የተገኘው ራስ ቅል እ.ኤ.አ ታህሳስ 1997 [[ከመሬት]] ተቆፍሮ ሲወጣ እንደ ድንጋይ በጠነከረ ደለል አፈር ተሸፍኖ እንደነበርና ወደ አዲስ አበባ ብሄራዊ ሙዚየም ላብራቶሪ በጥንቃቄ ተወስዶ ለሁለት አመታት የማእዳት ስራ እንደተከናወነለትም ባለስልጣኑ አስታውሷል ።
+    word: ከመሬት  (unknown word)
+  ፍርድቤቶች [[በአሽከርካሪዎች]] ላይ የሚጥሉት ቅጣት አናሳ መሆን ለትራፊክ ደንብ መተላለፍ የራሱ ድርሻ ስላለው በ1950ዎቹ የወጣው ህግ ሊሻሻል እንደሚገባውም አስር አለቃ መርጊያ መጠቆማቸውን ዋልታ እንፎርሜሽን ማእከል ዘግቧል ።
+    word: በአሽከርካሪዎች  (unknown word)
+VP -> NP (227 times)
+  በተለይም የበጎ ፈቃደኞች መበራከት ከህሙማን ቤተሰብ ለጋሾች የሚወሰደውን ደም ለመቀነስ [[ከማስቻሉም]] በላይ ወደፊት ለህሙማን በነጻ የሚታደል ደም በበቂ ሁኔታ ለማከማቸት እንደሚያስችል ጠቁመዋል ።
+    word: ከማስቻሉም  (ambiguous known word)
+  በመሆኑም ባለፉት ዘጠኝ አመታት የብር የውጭ ምንዛሪ ተመን ከገበያ ሁኔታ ጋር ለማስተካከል በተወሰዱት እርምጃዎች በኦፌሴላዊና በጥቁር ገበያ መካከል ያለው ልዩነት ማጥበቡንና የውጪ ምርቶችን ተወዳዳሪነትን ብቃት [[ለማሳደግ]] ማገዙን አመልክተዋል ።
+    word: ለማሳደግ  (ambiguous known word)
+NP -> VP (207 times)
+  ሚኒስቴሩ በአሁኑ ጊዜ [[ለወጣቱ]] ልዩ ትኩረት ሰጥቶ እየተንቀሳቀሰ እንደሚገኝ የገለጹት አምባሳደሩ ፤ ይህም ወጣቱ የፈጠራ ችሎታውንና እምቅ ሃይሉን ለአገር ግንባታ እንዲያውለው ከማስቻሉም በላይ ለመጪው አገር ተረካቢነቱም ብቁ እንደሚያደርገው አስረድተዋል ።
+    word: ለወጣቱ  (unknown word)
+  በአገሪቷ የሚካሄደውን ተሀድሶ በመደገፍ የኢኮኖሚ ልማትን [[በማፋጠን]] ፣ እርዳታና የቴክኖሎጂ እውቀቶችን ወደ አገር ውስጥ አስገብቶ ትቅም ላይ ማዋል በሚቻልበት ሁኔታ አምባሳደሮችና ዲፕሎማቶች ጥረት ማድረግ እንደሚገባቸው መወሳቱም ተመልክቷል ።
+    word: በማፋጠን  (ambiguous known word)
+N -> VP (157 times)
+  አምባሳደሩ አያይዘውም ወጣቱ ከቀሳፊው አች አይ [[ቪ/ኤድስ]] ራሱን እንዲጠብቅና ለዚሁ አላማ የወጣውን ፖሊሲና ስልት ለመተግበር በሚደረገው ትረት ግንባር ቀደም ተሳታፊ እንዲሆን አሳስበው ሚኒስቴሩ በወጣቱ ዙሪያ የሚደረጉ ትረቶችን እንደሚደግፍና እንደሚያበረታታ ተናግረዋል ።
+    word: ቪ/ኤድስ  (unknown word)
+  በተለይ [[ቆዳቸው]] በሀገር ውስጥ ባሌ ሃላፊነቱ የተወሰነ የግል ኩባንያ አማካይነት እንደሚቀርብና ለመጀመሪያ ጊዜ የሚቀርበውን 62 ቶን ስጋቸውን ቸምሮ ቆዳቸው ወደ ጃፓንና ዚምባቡዌ እንደሚላክ አስታውቀዋል ።
+    word: ቆዳቸው  (unknown word)
+
+##### gpac_manual: 147 errors #####
+
+--- unknown word: traditional spelling not in WIC (8 errors) ---
+Sentence: በብርሃኑ ደጀኔ የተዘጋጀው [[መጽሐፍ]] በመጀመርያ ክፍሉ ወጎችን ሲይዝ በክፍል ሁለት 31 ግጥሞችን አካቷል ።
+  word: መጽሐፍ   gold: N   predicted: NP   cause: unknown word: traditional spelling not in WIC
+Sentence: በእርግጥ ይህም ማለት ደግሞ ሙስሊሞች [[ለመጽሐፍ]] ቅዱሳዊ ማስረጃ የሚያደርጉት ፍለጋ እራሱ በትክክል የሚያሳየው ሃይማኖቱ ሐሰት መሆኑን ነው ።
+  word: ለመጽሐፍ   gold: NP   predicted: VP   cause: unknown word: traditional spelling not in WIC
+Sentence: [[መንግሥትዎ]] ይህን ሲያደርግ የራሱ ዓላማ ሊኖረው ይችላል ።
+  word: መንግሥትዎ   gold: N   predicted: NP   cause: unknown word: traditional spelling not in WIC
+
+--- unknown word (108 errors) ---
+Sentence: [[ይህኛው]] ደግሞ ኢንጂነር እከሌ በተወለደ በ5 አመቱ አረፈ ይላል ።
+  word: ይህኛው   gold: PRON   predicted: NP   cause: unknown word
+Sentence: በእርግጥ ይህም ማለት ደግሞ ሙስሊሞች ለመጽሐፍ [[ቅዱሳዊ]] ማስረጃ የሚያደርጉት ፍለጋ እራሱ በትክክል የሚያሳየው ሃይማኖቱ ሐሰት መሆኑን ነው ።
+  word: ቅዱሳዊ   gold: ADJ   predicted: NP   cause: unknown word
+Sentence: [[አንት]] ብርቱ የውቅያኖስ ማዕበልእሱን አቅሉን አናግተህ አላግተህ የዋጥክ ፤ ውለህ አድረህ እሷንም ወሰድካት በፍቅሩ የናፍቆት ማዕበል ፣ እያርገፈገፍክ ክፉኛ እየናጥክ !
+  word: አንት   gold: PRON   predicted: NP   cause: unknown word
+
+--- rare gold tag (3 errors) ---
+Sentence: [[በዚህም]] ጥያቄ መሠረት ኦርቶዶክስ ሃይማኖት ያላቸው 15 ግብፃውያን በ1898 ዓ.ም በሃና ሳሌብ መሪነት አዲአ አበባ ገቡ ።
+  word: በዚህም   gold: PRONPC   predicted: PRONP   cause: rare gold tag
+Sentence: በዚህም ጥያቄ መሠረት ኦርቶዶክስ ሃይማኖት ያላቸው 15 ግብፃውያን በ1898 [[ዓ.ም]] በሃና ሳሌብ መሪነት አዲአ አበባ ገቡ ።
+  word: ዓ.ም   gold: UNC   predicted: N   cause: rare gold tag
+Sentence: በእርግጥ [[ይህም]] ማለት ደግሞ ሙስሊሞች ለመጽሐፍ ቅዱሳዊ ማስረጃ የሚያደርጉት ፍለጋ እራሱ በትክክል የሚያሳየው ሃይማኖቱ ሐሰት መሆኑን ነው ።
+  word: ይህም   gold: PRONC   predicted: PRON   cause: rare gold tag
+
+--- ambiguous known word (24 errors) ---
+Sentence: የፖለቲካውን ዓለም ከተቀላቀሉ ከሁለት አስርት ዓመታት [[በኋላ]] ለድል የበቁት ክሃን በነገው ዕለት ቃለ መሃላ ይፈጽማሉ ተብሎ ይጠበቃል ።
+  word: በኋላ   gold: NP   predicted: PREP   cause: ambiguous known word
+Sentence: ጥፋተኛ መሆናቸውን የሚያረጋግጥ ማስረጃ [[ይኖራል]] ብሎ እንደማያምን አስታዉቋል ።
+  word: ይኖራል   gold: V   predicted: VP   cause: ambiguous known word
+Sentence: መንግሥትዎ ይህን ሲያደርግ [[የራሱ]] ዓላማ ሊኖረው ይችላል ።
+  word: የራሱ   gold: PRON   predicted: PRONP   cause: ambiguous known word
+
+--- known word with a single training tag (4 errors) ---
+Sentence: የፖለቲካውን ዓለም ከተቀላቀሉ ከሁለት [[አስርት]] ዓመታት በኋላ ለድል የበቁት ክሃን በነገው ዕለት ቃለ መሃላ ይፈጽማሉ ተብሎ ይጠበቃል ።
+  word: አስርት   gold: N   predicted: NUMCR   cause: known word with a single training tag
+Sentence: እንግዲህ ይህ ነገር በሌሎቹ የሚኖር [[ከሆነ]] ፣ በእኛ ሀገርም የለም ልንለው አንችልም ።
+  word: ከሆነ   gold: V   predicted: VP   cause: known word with a single training tag
+Sentence: በአጠቃላይ በወር 15 ሺህ [[አረጋዊያን]] የአገልግሎቱ ተጠቃሚ ይሆናሉ ማለት ነው ።
+  word: አረጋዊያን   gold: N   predicted: ADJ   cause: known word with a single training tag
+
