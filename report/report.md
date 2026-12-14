@@ -243,7 +243,7 @@ In two places the annotators corrected GPAC's tokenisation (`ወሰድካትበ�
 
 | Item | Value |
 |---|---|
-| Annotators | A: Shumye Ayalneh; B: *(name of annotator B)* |
+| Annotators | A: Shumye Ayalneh; B: Kaku Amsalu |
 | Agreement, all tokens / non-punctuation tokens | 82.7% / 80.5% (244 of 303 words) |
 | Cohen's kappa (non-punctuation) | 0.764 |
 | Disagreements settled | 59 (23 by WIC word majority, 36 by WIC prefix/suffix conventions; see `adjudication_log.tsv`) |
