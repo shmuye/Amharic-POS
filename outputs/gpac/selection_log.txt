@@ -11,4 +11,4 @@ Unknown tokens, exact WIC spelling only: 7264 (43.0% of all tokens; 46.6% of non
 Unknown tokens after folding traditional letters: 6694 (39.6% of all tokens)
 Unknown among non-punctuation tokens: 6542 of 15255 (42.9%)
 Most frequent unknown words: እኔ (13), ይል (12), እንዲህ (12), እኛ (9), ዓ (9), ም (9), ይመስላል (9), ብዬ (9), ለምን (8), አገራት (8), ተብሏል (8), ሥርዓት (8), አምላክ (8), ማን (7), ናት (6)
-Manual sample: 25 sentences with 8-20 tokens, drawn at random (seed 43) from the sampled sentences
+Manual sample: annotator files already contain tags, left untouched (delete them first to draw a new sample)

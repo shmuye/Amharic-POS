@@ -118,7 +118,16 @@ Attachment confusions (gold and predicted tag differ only in an attached preposi
 
 ## 4. GPAC errors
 
-**Pending.** GPAC has no tags, so GPAC errors can only be found after the manual sample (`outputs/gpac/manual/`) has been tagged and `src/gpac_eval.py` has been run. Re-run this script afterwards; this section fills in automatically.
+147 tokens of the manual GPAC sample are tagged differently from the gold tags. Examples:
+
+| Sentence | Word | Gold | Predicted | Unknown |
+|---|---|---|---|---|
+| [[አንት]] ብርቱ የውቅያኖስ ማዕበልእሱን አቅሉን አናግተህ አላግተህ የዋጥክ ፤ ውለህ አድረህ እሷንም ወሰድካት በፍቅሩ የናፍቆት ማዕበል ፣ እያርገፈገፍክ ክፉኛ እየናጥክ ! | አንት | PRON | NP | 1 |
+| [[ወላጆቹን]] ፤ ይህን መሬት ሰጡኝና ሽንኩርት ልትከልበት አላቸው ። | ወላጆቹን | N | NP | 1 |
+| [[እንግዲህ]] ይህ ነገር በሌሎቹ የሚኖር ከሆነ ፣ በእኛ ሀገርም የለም ልንለው አንችልም ። | እንግዲህ | ADV | NP | 1 |
+| [[የእኔም]] የቅርብ ጊዜ ገጠመኝ ከዚህ ዓይነቱ ምሳሌ ጋር ይያያዛል ። | የእኔም | PRONPC | NP | 1 |
+| የፍርድ ቤቱ የፍርድ ሀተታ [[የሚያመለክተው]] ፣ ሥልጣናቸውን በመጠቀም የታክስ ተደራሽነትንና ፍትሐዊነትን የሚያዛባ ተግባር አለመፈጸማቸውን እንደሆነም አስረድተዋል ። | የሚያመለክተው | VREL | V | 1 |
+| በብርሃኑ ደጀኔ የተዘጋጀው [[መጽሐፍ]] በመጀመርያ ክፍሉ ወጎችን ሲይዝ በክፍል ሁለት 31 ግጥሞችን አካቷል ። | መጽሐፍ | N | NP | 1 |
 
 ## 5. Improvement suggestions
 
