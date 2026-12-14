@@ -1,85 +1,93 @@
 ========================================================================
 WORKED EXAMPLE
 ========================================================================
-Sentence: እኔ ኢትዮጵያያዊ ኩሩ ነኝ
-  w1 = እኔ   (<UNK>)
-  w2 = ኢትዮጵያያዊ   (<UNK>)
-  w3 = ኩሩ   (<UNK>)
-  w4 = ነኝ   (<UNK>)
+Sentence: ልዩ ዞኑ ያስገነባቸው ፕሮጀክቶች
+  w1 = ልዩ   (known)
+  w2 = ዞኑ   (known)
+  w3 = ያስገነባቸው   (known)
+  w4 = ፕሮጀክቶች   (known)
 Only the best tags at each position are printed. The max in every step
 is taken over all 31 tags; all candidates are saved in recursion_candidates.csv.
 
 1. Initial probabilities used: V_1(t) = log pi(t) + log B(t, w_1)
    tag       pi(t)      log pi       log B      V_1(t)
-     N    0.201075      -1.604      -2.768      -4.372
-    NP    0.458029      -0.781      -2.146      -2.927
-   NPC    0.028019      -3.575      -1.024      -4.599
-    VP    0.020124      -3.906      -1.637      -5.543
+   ADJ    0.033127      -3.407      -3.754      -7.161
+  ADJP    0.026161      -3.643      -5.302      -8.946
+   ADV    0.031734      -3.450      -5.834      -9.284
+     N    0.201075      -1.604      -8.351      -9.955
 
 2. Emission values B(t, w_i) used
  pos     tag      B(t,w_i)       log B
-   1       N     6.276e-02      -2.768
-   1      NP     1.169e-01      -2.146
-   1     NPC     3.592e-01      -1.024
-   1      VP     1.946e-01      -1.637
-   2       N     6.276e-02      -2.768
-   2      NC     2.594e-01      -1.349
-   2      NP     1.169e-01      -2.146
-   2      VP     1.946e-01      -1.637
-   3       N     6.276e-02      -2.768
-   3      NP     1.169e-01      -2.146
-   3       V     1.029e-01      -2.274
-   3      VP     1.946e-01      -1.637
-   4       N     6.276e-02      -2.768
-   4      NP     1.169e-01      -2.146
-   4       V     1.029e-01      -2.274
-   4      VP     1.946e-01      -1.637
+   1     ADJ     2.343e-02      -3.754
+   1    ADJP     4.981e-03      -5.302
+   1     ADV     2.928e-03      -5.834
+   1       N     2.362e-04      -8.351
+   2     ADJ     1.323e-06     -13.535
+   2     AUX     1.084e-05     -11.433
+   2       N     1.182e-04      -9.043
+   2      NC     2.563e-06     -12.874
+   3     ADV     4.871e-06     -12.232
+   3       V     9.832e-07     -13.832
+   3      VP     1.593e-04      -8.745
+   3    VREL     1.649e-03      -6.408
+   4     ADJ     1.323e-06     -13.535
+   4     AUX     1.084e-05     -11.433
+   4       N     2.951e-03      -5.826
+   4   NUMCR     1.886e-06     -13.181
 
 3. Recursion: V_i(t) = V_{i-1}(t') + log A(t'->t) + log B(t, w_i), t' = best predecessor
  pos     tag      t'      A(t'->t)  V_{i-1}(t')       log A       log B      V_i(t)
-   2       N      NP     5.189e-01      -2.927      -0.656      -2.768      -6.351
-   2      NC      NP     3.797e-02      -2.927      -3.271      -1.349      -7.548
-   2      NP      NP     1.370e-01      -2.927      -1.988      -2.146      -7.061
-   2      VP      NP     5.045e-02      -2.927      -2.987      -1.637      -7.551
-   3       N       N     3.194e-01      -6.351      -1.141      -2.768     -10.261
-   3      NP       N     1.514e-01      -6.351      -1.888      -2.146     -10.385
-   3       V       N     8.525e-02      -6.351      -2.462      -2.274     -11.087
-   3      VP       N     1.127e-01      -6.351      -2.183      -1.637     -10.172
-   4       N      NP     5.189e-01     -10.385      -0.656      -2.768     -13.810
-   4      NP      VP     1.759e-01     -10.172      -1.738      -2.146     -14.056
-   4       V      VP     1.265e-01     -10.172      -2.067      -2.274     -14.513
-   4      VP       N     1.127e-01     -10.261      -2.183      -1.637     -14.081
+   2     ADJ     ADJ     5.408e-02      -7.161      -2.917     -13.535     -23.614
+   2     AUX     ADJ     6.190e-03      -7.161      -5.085     -11.433     -23.679
+   2       N     ADJ     6.813e-01      -7.161      -0.384      -9.043     -16.588
+   2      NC     ADJ     3.121e-02      -7.161      -3.467     -12.874     -23.503
+   3     ADV       N     1.697e-02     -16.588      -4.077     -12.232     -32.897
+   3       V       N     8.525e-02     -16.588      -2.462     -13.832     -32.883
+   3      VP       N     1.127e-01     -16.588      -2.183      -8.745     -27.516
+   3    VREL       N     4.620e-02     -16.588      -3.075      -6.408     -26.071
+   4     ADJ    VREL     8.002e-02     -26.071      -2.525     -13.535     -42.131
+   4     AUX    VREL     1.396e-02     -26.071      -4.272     -11.433     -41.775
+   4       N    VREL     4.255e-01     -26.071      -0.854      -5.826     -32.751
+   4   NUMCR    VREL     5.010e-02     -26.071      -2.994     -13.181     -42.246
 
 4. V matrix (best scores shown; '.' = not among the best at that position)
    tag         V_1         V_2         V_3         V_4
-     N      -4.372      -6.351     -10.261     -13.810
-    NC           .      -7.548           .           .
-    NP      -2.927      -7.061     -10.385     -14.056
-   NPC      -4.599           .           .           .
-     V           .           .     -11.087     -14.513
-    VP      -5.543      -7.551     -10.172     -14.081
+   ADJ      -7.161     -23.614           .     -42.131
+  ADJP      -8.946           .           .           .
+   ADV      -9.284           .     -32.897           .
+   AUX           .     -23.679           .     -41.775
+     N      -9.955     -16.588           .     -32.751
+    NC           .     -23.503           .           .
+ NUMCR           .           .           .     -42.246
+     V           .           .     -32.883           .
+    VP           .           .     -27.516           .
+  VREL           .           .     -26.071           .
 
 5. Backpointer matrix bp_i(t)  (position 1 has none)
    tag      bp_2      bp_3      bp_4
-     N        NP         N        NP
-    NC        NP        NP        NP
-    NP        NP         N        VP
-   NPC       NPC         N         N
-     V        NP         N        VP
-    VP        NP         N         N
+   ADJ       ADJ         N      VREL
+  ADJP      ADJP         N      VREL
+   ADV       ADV         N      VREL
+   AUX       ADJ         N      VREL
+     N       ADJ         N      VREL
+    NC       ADJ         N      VREL
+ NUMCR       ADV         N      VREL
+     V       ADJ         N      VREL
+    VP       ADJ         N      VREL
+  VREL       ADJ         N      VREL
 
-6. Termination: t_n* = argmax_t V_n(t) = N  (V_n = -13.810)
+6. Termination: t_n* = argmax_t V_n(t) = N  (V_n = -32.751)
 
 7. Backtracking: t_{i-1}* = bp_i(t_i*)
   t_4* = N
-  t_3* = bp_4(N) = NP
-  t_2* = bp_3(NP) = N
-  t_1* = bp_2(N) = NP
+  t_3* = bp_4(N) = VREL
+  t_2* = bp_3(VREL) = N
+  t_1* = bp_2(N) = ADJ
 
 8. Output tag sequence
-  እኔ/NP  ኢትዮጵያያዊ/N  ኩሩ/NP  ነኝ/N
+  ልዩ/ADJ  ዞኑ/N  ያስገነባቸው/VREL  ፕሮጀክቶች/N
 
-Check: the plain-Python implementation gives the same path and score (-13.809707).
+Check: the plain-Python implementation gives the same path and score (-32.750692).
 
 ========================================================================
 UNDERFLOW DEMONSTRATION (first n tokens of consecutive validation sentences)

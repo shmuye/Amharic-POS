@@ -11,6 +11,7 @@ import math
 import numpy as np
 
 from preprocess import read_split
+from tokenizer import EDGE_PUNCT
 from train import ROOT, UNK, load_model
 from viterbi import Tagger, viterbi
 
@@ -188,11 +189,20 @@ def tagging_demo(tagger, sentences):
 
 
 def pick_sentence(tagger, sentences):
+    """A 4-word (else 3-word) run of known, non-punctuation words from the validation set.
+
+    Validation sentences are long, so no whole sentence has only 3-4 words. A run that starts a
+    sentence is preferred, because pi is then the right start distribution.
+    """
     for length in (4, 3):
-        for s in sentences:
-            words = [w for w, _ in s]
-            if len(words) == length and not any(tagger.is_unknown(w) for w in words):
-                return words
+        for start_only in (True, False):
+            for s in sentences:
+                words = [w for w, _ in s]
+                for i in ([0] if start_only else range(len(words) - length + 1)):
+                    window = words[i:i + length]
+                    if len(window) == length and all(
+                            w not in EDGE_PUNCT and not tagger.is_unknown(w) for w in window):
+                        return window
     raise SystemExit("No suitable sentence found; pass one with --sentence")
 
 
