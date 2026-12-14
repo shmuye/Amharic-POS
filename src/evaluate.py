@@ -33,7 +33,7 @@ def build_baseline(train_sentences, vocabulary):
 
 def summarise(gold, pred, labels):
     p, r, f1, support = precision_recall_fscore_support(
-        gold, pred, labels=labels, zero_division=0)
+        gold, pred, labels=labels, average=None, zero_division=0)
     macro = precision_recall_fscore_support(
         gold, pred, labels=labels, average="macro", zero_division=0)[2]
     weighted = precision_recall_fscore_support(
