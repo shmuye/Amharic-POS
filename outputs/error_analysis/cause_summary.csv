@@ -1,0 +1,8 @@
+cause,errors,share_of_errors_percent,share_of_tokens_percent
+unknown word,2453,53.9,11.24
+tokenisation,8,0.2,0.04
+rare tag,39,0.9,0.18
+attachment,460,10.1,2.11
+context override,272,6.0,1.25
+ambiguous word,1189,26.1,5.45
+other,128,2.8,0.59
