@@ -101,8 +101,29 @@ def sample_sentences():
     return chosen
 
 
+def annotation_started():
+    """True if an annotator file already contains a hand-written tag (anything except PUNC)."""
+    for annotator in ("A", "B"):
+        path = MANUAL_DIR / f"annotator_{annotator}.tsv"
+        if path.exists():
+            with open(path, encoding="utf-8") as f:
+                next(f, None)
+                for line in f:
+                    parts = line.rstrip("\n").split("\t")
+                    if len(parts) >= 3 and parts[2].strip() not in ("", "PUNC"):
+                        return True
+    return False
+
+
 def write_manual_files(tagger, sentences):
-    """Blank annotation files. They deliberately contain no model predictions."""
+    """Blank annotation files. They deliberately contain no model predictions.
+
+    Never overwrites files that annotators have already started filling in.
+    """
+    if annotation_started():
+        log("Manual sample: annotator files already contain tags, left untouched "
+            "(delete them first to draw a new sample)")
+        return
     MANUAL_DIR.mkdir(parents=True, exist_ok=True)
     low, high = MANUAL_LENGTH
     ids = [i for i, s in enumerate(sentences, 1) if low <= len(s) <= high]
