@@ -2,7 +2,15 @@
 
 NLP Assignment 2, Addis Ababa University, School of Information Technology and Engineering. December 2026.
 
-Group members: *(names and student IDs to be added)*
+Group members:
+
+| Name | Student ID |
+|---|---|
+| Abiy Hailu | UGR/8730/15 |
+| Dame Abera | UGR/0123/15 |
+| Kaku Amsalu | UGR/3710/15 |
+| Shmuye Ayalneh | UGR/7284/15 |
+| Yamlak Negash | UGR/2910/15 |
 
 All numbers in this report are taken from the files in `outputs/`, produced by `python run_all.py` (one command, fixed seeds).
 The hand-tagged GPAC sample (section 5.3) was annotated by two group members as described in `docs/ANNOTATION_GUIDE.md`.
