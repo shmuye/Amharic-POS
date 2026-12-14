@@ -5,7 +5,7 @@ NLP Assignment 2, Addis Ababa University, School of Information Technology and E
 Group members: *(names and student IDs to be added)*
 
 All numbers in this report are taken from the files in `outputs/`, produced by `python run_all.py` (one command, fixed seeds).
-The hand-tagged GPAC sample (section 5.3) is completed after the annotation described in `docs/ANNOTATION_GUIDE.md`.
+The hand-tagged GPAC sample (section 5.3) was annotated by two group members as described in `docs/ANNOTATION_GUIDE.md`.
 
 **Contents:** 1 Introduction · 2 Literature review · 3 Data and preprocessing · 4 Method · 5 Results · 6 Conclusion
 
@@ -232,20 +232,46 @@ Most frequent unknown words (`gpac_unknown_words.tsv`): እኔ (13), ይል (12)
 
 ### 5.3 GPAC manual evaluation (kept separate from 5.2)
 
-> *Pending: the group still has to tag the sample by hand. The table below is completed from `outputs/gpac/manual/manual_eval_results.csv` once `src/gpac_eval.py` has been run on the two annotator files.*
+> *Pending: the tagger scores (last three rows) are filled in from `outputs/gpac/manual/manual_eval_results.csv` once the 59 disagreements are resolved and `src/gpac_eval.py` is run a second time.*
 
-25 sentences (342 tokens) were drawn at random (seed 43) from the 1,000 application sentences. Two annotators tag them independently with the WIC tagset
-(`docs/ANNOTATION_GUIDE.md`); disagreements are resolved by discussion.
+25 sentences (342 tokens, 303 of them words) were drawn at random (seed 43) from the 1,000 application sentences. Two annotators tagged them independently with the WIC tagset
+(`docs/ANNOTATION_GUIDE.md`), without seeing each other's tags or the tagger output: annotator A in `annotator_A.tsv`, annotator B in `annotator_B.tsv`.
+Disagreements are listed in `disagreements.tsv` and resolved by discussion between the two annotators; the agreed tags form `gold.tsv`.
+In two places the annotators corrected GPAC's tokenisation (`ወሰድካትበፍቅሩ` split into `ወሰድካት` `በፍቅሩ`, `ዓ ም` joined into `ዓ.ም`), so the sample is scored on these corrected tokens (4 of 342 rows).
 
 | Item | Value |
 |---|---|
-| Annotators | *(names)* |
-| Agreement, all tokens / non-punctuation tokens | *(x)% / (y)%* |
-| Cohen's kappa (non-punctuation) | *(k)* |
-| Disagreements resolved by discussion | *(n)* |
+| Annotators | A: Shumye Ayalneh; B: *(name of annotator B)* |
+| Agreement, all tokens / non-punctuation tokens | 82.7% / 80.5% (244 of 303 words) |
+| Cohen's kappa (non-punctuation) | 0.764 |
+| Disagreements resolved by discussion | 59 |
 | Accuracy (all tokens / without punctuation) | *(a) / (a2)* |
 | Known-word / unknown-word accuracy | *(ka) / (ua)* |
 | Macro F1 | *(f)* |
+
+**Agreement by tag** (non-punctuation words; per-tag F1 between the two annotators, which is symmetric):
+
+| Tag | Annotator A | Annotator B | Both | F1 |
+|---|--:|--:|--:|--:|
+| N | 97 | 99 | 95 | 0.97 |
+| NP | 31 | 28 | 28 | 0.95 |
+| ADV | 14 | 13 | 12 | 0.89 |
+| ADJ | 12 | 11 | 10 | 0.87 |
+| NUMCR | 8 | 11 | 8 | 0.84 |
+| PRON | 13 | 10 | 9 | 0.78 |
+| PRONP | 6 | 10 | 6 | 0.75 |
+| V | 64 | 77 | 51 | 0.72 |
+| VC | 1 | 6 | 1 | 0.29 |
+| VP | 3 | 11 | 1 | 0.14 |
+| VREL | 19 | 0 | 0 | 0.00 |
+| VN | 7 | 0 | 0 | 0.00 |
+
+Cohen's kappa of 0.76 is substantial agreement. Agreement is high for nouns, adjectives, adverbs, numbers and pronouns (F1 0.75 to 0.97). Almost all disagreements are
+verb subtypes: annotator B never used `VREL` (relative verbs such as `የሚያመለክተው`, `የተዘጋጀው`) or `VN` (verbal nouns such as `መሆናቸውን`, `ማለት`) and tagged these words `V` or `VP`,
+and the two annotators applied the attached-preposition and conjunction variants of verbs (`VP`, `VC`) differently. The most frequent disagreement pairs (A vs B) were
+`VREL`/`V` (18), `V`/`VP` (8), `VN`/`V` (6) and `V`/`VC` (4). These are differences in applying WIC's annotation conventions rather than random noise, and they are
+settled by checking those conventions. Macro F1 between the two annotators is 0.65, lower than raw agreement because rare verb tags weigh as much as `N`.
+With 342 tokens the sample is small, so the tagger's macro F1 on it is noisy and should be read together with the WIC test results (5.1).
 
 
 ### 5.4 Error analysis
