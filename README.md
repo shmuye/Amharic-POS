@@ -1,4 +1,4 @@
- Amharic POS tagger: first-order HMM and Viterbi
+# Amharic POS tagger: first-order HMM and Viterbi
 
 NLP Assignment 2 (group), AAU School of Information Technology and Engineering.
 A supervised HMM part-of-speech tagger for Amharic. It is trained on the annotated WIC corpus (Walta Information Center news,
