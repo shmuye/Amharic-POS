@@ -1,11 +1,5 @@
 
-[1/10] Check Viterbi against brute force
-----------------------------------------------------------------------
-OK: Viterbi found the best score on 300 random models.
-(took 1 s)
-
-[2/10] Task 1: preprocess WIC and split by article
-----------------------------------------------------------------------
+===== 1  preprocess WIC, split by article (preprocess.py) =====
 Seed: 42
       subset    articles   sentences      tokens  word_types        tags
        train         852        6460      165063       28356          31
@@ -32,8 +26,7 @@ Preprocessing rules applied:
       16  text tagged PUNC: text dropped, end mark kept
 (took 1 s)
 
-[3/10] Task 2: choose alpha and k on validation, train the final model
-----------------------------------------------------------------------
+===== 2  tune alpha and k on validation, train final model (tune.py) =====
 k=1 alpha=1     val accuracy=0.7612  known=0.8560  unknown=0.2955  unknown share=0.1690
 k=1 alpha=0.1   val accuracy=0.7907  known=0.8893  unknown=0.3060  unknown share=0.1690
 k=1 alpha=0.01  val accuracy=0.7935  known=0.8923  unknown=0.3081  unknown share=0.1690
@@ -45,8 +38,293 @@ Best on validation: k=1, alpha=0.01 (accuracy 0.7935)
 Saved final model to models/ and tables to outputs/parameters/
 (took 3 s)
 
-[4/10] Task 3: worked example, underflow demo, sample tagging
-----------------------------------------------------------------------
-No suitable sentence found; pass one with --sentence
+===== 3  Viterbi against brute force (test_viterbi.py) =====
+OK: Viterbi found the best score on 300 random models.
 (took 1 s)
-FAILED: Task 3: worked example, underflow demo, sample tagging
+
+===== 4  pipeline checks (test_pipeline.py) =====
+ok   test_split_is_by_article
+ok   test_every_token_has_exactly_one_tag
+ok   test_no_transition_crosses_a_sentence
+ok   test_smoothing_gives_distributions
+ok   test_saved_parameters_are_distributions
+ok   test_rare_words_become_unk
+ok   test_tokenizer_rules
+ok   test_tagger_output_shape_and_unknowns
+ok   test_extension_classes
+9 checks passed
+(took 2 s)
+
+===== 5  worked example and underflow demo (worked_example.py) =====
+========================================================================
+WORKED EXAMPLE
+========================================================================
+Sentence: ልዩ ዞኑ ያስገነባቸው ፕሮጀክቶች
+  w1 = ልዩ   (known)
+  w2 = ዞኑ   (known)
+  w3 = ያስገነባቸው   (known)
+  w4 = ፕሮጀክቶች   (known)
+Only the best tags at each position are printed. The max in every step
+is taken over all 31 tags; all candidates are saved in recursion_candidates.csv.
+
+1. Initial probabilities used: V_1(t) = log pi(t) + log B(t, w_1)
+   tag       pi(t)      log pi       log B      V_1(t)
+   ADJ    0.033127      -3.407      -3.754      -7.161
+  ADJP    0.026161      -3.643      -5.302      -8.946
+   ADV    0.031734      -3.450      -5.834      -9.284
+     N    0.201075      -1.604      -8.351      -9.955
+
+2. Emission values B(t, w_i) used
+ pos     tag      B(t,w_i)       log B
+   1     ADJ     2.343e-02      -3.754
+   1    ADJP     4.981e-03      -5.302
+   1     ADV     2.928e-03      -5.834
+   1       N     2.362e-04      -8.351
+   2     ADJ     1.323e-06     -13.535
+   2     AUX     1.084e-05     -11.433
+   2       N     1.182e-04      -9.043
+   2      NC     2.563e-06     -12.874
+   3     ADV     4.871e-06     -12.232
+   3       V     9.832e-07     -13.832
+   3      VP     1.593e-04      -8.745
+   3    VREL     1.649e-03      -6.408
+   4     ADJ     1.323e-06     -13.535
+   4     AUX     1.084e-05     -11.433
+   4       N     2.951e-03      -5.826
+   4   NUMCR     1.886e-06     -13.181
+
+3. Recursion: V_i(t) = V_{i-1}(t') + log A(t'->t) + log B(t, w_i), t' = best predecessor
+ pos     tag      t'      A(t'->t)  V_{i-1}(t')       log A       log B      V_i(t)
+   2     ADJ     ADJ     5.408e-02      -7.161      -2.917     -13.535     -23.614
+   2     AUX     ADJ     6.190e-03      -7.161      -5.085     -11.433     -23.679
+   2       N     ADJ     6.813e-01      -7.161      -0.384      -9.043     -16.588
+   2      NC     ADJ     3.121e-02      -7.161      -3.467     -12.874     -23.503
+   3     ADV       N     1.697e-02     -16.588      -4.077     -12.232     -32.897
+   3       V       N     8.525e-02     -16.588      -2.462     -13.832     -32.883
+   3      VP       N     1.127e-01     -16.588      -2.183      -8.745     -27.516
+   3    VREL       N     4.620e-02     -16.588      -3.075      -6.408     -26.071
+   4     ADJ    VREL     8.002e-02     -26.071      -2.525     -13.535     -42.131
+   4     AUX    VREL     1.396e-02     -26.071      -4.272     -11.433     -41.775
+   4       N    VREL     4.255e-01     -26.071      -0.854      -5.826     -32.751
+   4   NUMCR    VREL     5.010e-02     -26.071      -2.994     -13.181     -42.246
+
+4. V matrix (best scores shown; '.' = not among the best at that position)
+   tag         V_1         V_2         V_3         V_4
+   ADJ      -7.161     -23.614           .     -42.131
+  ADJP      -8.946           .           .           .
+   ADV      -9.284           .     -32.897           .
+   AUX           .     -23.679           .     -41.775
+     N      -9.955     -16.588           .     -32.751
+    NC           .     -23.503           .           .
+ NUMCR           .           .           .     -42.246
+     V           .           .     -32.883           .
+    VP           .           .     -27.516           .
+  VREL           .           .     -26.071           .
+
+5. Backpointer matrix bp_i(t)  (position 1 has none)
+   tag      bp_2      bp_3      bp_4
+   ADJ       ADJ         N      VREL
+  ADJP      ADJP         N      VREL
+   ADV       ADV         N      VREL
+   AUX       ADJ         N      VREL
+     N       ADJ         N      VREL
+    NC       ADJ         N      VREL
+ NUMCR       ADV         N      VREL
+     V       ADJ         N      VREL
+    VP       ADJ         N      VREL
+  VREL       ADJ         N      VREL
+
+6. Termination: t_n* = argmax_t V_n(t) = N  (V_n = -32.751)
+
+7. Backtracking: t_{i-1}* = bp_i(t_i*)
+  t_4* = N
+  t_3* = bp_4(N) = VREL
+  t_2* = bp_3(VREL) = N
+  t_1* = bp_2(N) = ADJ
+
+8. Output tag sequence
+  ልዩ/ADJ  ዞኑ/N  ያስገነባቸው/VREL  ፕሮጀክቶች/N
+
+Check: the plain-Python implementation gives the same path and score (-32.750692).
+
+========================================================================
+UNDERFLOW DEMONSTRATION (first n tokens of consecutive validation sentences)
+========================================================================
+     n       raw product       log score  exp(log score)
+    10         2.220e-35          -79.79       2.220e-35
+    20         4.496e-66         -150.47       4.496e-66
+    40        5.053e-134         -306.93      5.053e-134
+    80        3.234e-248         -569.87      3.234e-248
+   160         0.000e+00        -1122.44       0.000e+00
+   320         0.000e+00        -2135.53       0.000e+00
+Where the raw product shows 0.0 it has underflowed: every path would look equally
+impossible. The log score stays finite and usable at any length.
+
+========================================================================
+TAGGED SENTENCES (validation set; one contains an unknown word)
+========================================================================
+
+Sentence 1:
+  በአዳማ             pred=NP     gold=NP    
+  ልዩ               pred=ADJ    gold=ADJ   
+  ዞን               pred=N      gold=N     
+  በተጠናቀቀው          pred=VP     gold=VP    
+  የበጀት             pred=NP     gold=NP    
+  አመት              pred=N      gold=N     
+  በ6.8ሚሊየን         pred=NP     gold=NUMP    [UNK]  <-- differs from gold
+  ብር               pred=N      gold=N     
+  ከተጀመሩት           pred=VP     gold=VP    
+  12               pred=NUMCR  gold=NUMCR 
+  ፕሮጀክቶች           pred=N      gold=N     
+  መካከል             pred=PREP   gold=PREP  
+  አብዛኞቹ            pred=ADJ    gold=ADJ   
+  ተጠናቅቀው           pred=V      gold=V     
+  50ሺ              pred=NUMCR  gold=NUMCR 
+  ነዋሪዎችን           pred=N      gold=N     
+  ተጠቃሚ             pred=N      gold=N     
+  ማድረጋቸው           pred=VN     gold=VN    
+  ተገለጸ             pred=V      gold=V     
+  ።                pred=PUNC   gold=PUNC  
+
+Sentence 2:
+  በልዩ              pred=ADJP   gold=ADJP  
+  ዞኑ               pred=N      gold=N     
+  የቴክኒክ            pred=NP     gold=NP    
+  አገልግሎትና          pred=NC     gold=NC    
+  የከተማ             pred=NP     gold=NP    
+  ቦታ               pred=N      gold=N     
+  አስተዳደር           pred=N      gold=N     
+  ክፍል              pred=N      gold=N     
+  ሃላፊ              pred=N      gold=N     
+  አቶ               pred=ADJ    gold=ADJ   
+  ግዛው              pred=N      gold=N       [UNK]
+  ድንቁ              pred=N      gold=N       [UNK]
+  ዛሬ               pred=ADV    gold=ADV   
+  ለዋልታ             pred=NP     gold=NP    
+  እንፎርሜሽን          pred=N      gold=N     
+  ማእከል             pred=N      gold=N     
+  እንደገለጹት          pred=VP     gold=VP    
+  በልዩ              pred=ADJP   gold=ADJP  
+  ዞኑ               pred=N      gold=N     
+  13               pred=NUMCR  gold=NUMCR 
+  ቀበሌዎች            pred=N      gold=N     
+  ተገንብተው           pred=VP     gold=V       [UNK]  <-- differs from gold
+  ለአገልግሎት          pred=NP     gold=NP    
+  የበቁት             pred=N      gold=VREL    [UNK]  <-- differs from gold
+  የመንገድ            pred=NP     gold=NP    
+  ፣                pred=PUNC   gold=PUNC  
+  የግብርናና           pred=NPC    gold=NPC   
+  የመሰረታዊ           pred=NP     gold=ADJP    [UNK]  <-- differs from gold
+  ልማት              pred=N      gold=N     
+  ፕሮጀክቶች           pred=N      gold=N     
+  ናቸው              pred=V      gold=AUX     <-- differs from gold
+  ።                pred=PUNC   gold=PUNC  
+
+Sentence 3:
+  የአዳማ             pred=NP     gold=NP      [UNK]
+  ልዩ               pred=ADJ    gold=ADJ   
+  ዞን               pred=N      gold=N     
+  በተለይ             pred=ADV    gold=ADV   
+  በክረምት            pred=NP     gold=NP    
+  ወራት              pred=N      gold=N     
+  በተደጋጋሚ           pred=NP     gold=NP    
+  ለጎርፍ             pred=N      gold=NP      [UNK]  <-- differs from gold
+  አደጋ              pred=N      gold=N     
+  የምትጋለጥ           pred=N      gold=VREL    [UNK]  <-- differs from gold
+  መሆኑ              pred=VN     gold=VN    
+  ይታወሳል            pred=V      gold=V     
+  ።                pred=PUNC   gold=PUNC  
+
+Saved to /home/kaku/Documents/Class/NLP/Amharic-POS/outputs/viterbi
+(took 0 s)
+
+===== 6  validation check: spelling fold (fold_check.py) =====
+fold=False  val accuracy=0.7935  known=0.8923  unknown=0.3081  unknown share=0.1690
+fold=True   val accuracy=0.7935  known=0.8923  unknown=0.3081  unknown share=0.1690
+(took 1 s)
+
+===== 7  validation check: HMM vs baseline on known words (diagnose_val.py) =====
+Known-word accuracy on the validation set
+Sentences                     #sent  #known tokens      HMM  Baseline
+no unknown words                 57            857   0.8996    0.9160
+at least one unknown word       715          15515   0.8918    0.8993
+(took 2 s)
+
+===== 8  evaluate on the WIC test set (used once) (evaluate.py) =====
+Test set: 853 sentences, 21819 tokens, 3604 unknown (16.5%)
+Model settings: k=1, alpha=0.01
+
+System                             Acc   Known     Unk  MacroF1   WtdF1
+HMM + Viterbi                   0.7915  0.8849  0.3194   0.5672  0.7881
+Most-frequent-tag baseline      0.7902  0.8926  0.2728   0.5510  0.7802
+
+Per-tag F1 (support in brackets)
+  Best : PUNC 1.00 (1430), PREP 0.90 (641), N 0.87 (7808), V 0.84 (1325), NUMCR 0.84 (664)
+  Worst: UNC 0.16 (15), VPC 0.14 (107), NUMC 0.00 (5), NUMPC 0.00 (12), PRONPC 0.00 (7)
+
+Five most frequent confusions (gold -> predicted):
+  N      -> NP     381
+  NP     -> N      323
+  VP     -> NP     227
+  NP     -> VP     207
+  N      -> VP     157
+
+Saved tables and plots to /home/kaku/Documents/Class/NLP/Amharic-POS/outputs/evaluation
+(took 2 s)
+
+===== 9  extension: unknown-word classes (extension.py) =====
+k=1 alpha=1     val accuracy=0.8153  known=0.8538  unknown=0.6261
+k=1 alpha=0.1   val accuracy=0.8474  known=0.8885  unknown=0.6453
+k=1 alpha=0.01  val accuracy=0.8503  known=0.8919  unknown=0.6456
+k=2 alpha=1     val accuracy=0.8209  known=0.8697  unknown=0.6297
+k=2 alpha=0.1   val accuracy=0.8447  known=0.8942  unknown=0.6504
+k=2 alpha=0.01  val accuracy=0.8457  known=0.8963  unknown=0.6469
+
+Best on validation: k=1, alpha=0.01 (accuracy 0.8503)
+Saved extension model to /home/kaku/Documents/Class/NLP/Amharic-POS/models/ext (102 unknown-word classes in the vocabulary)
+
+Test set (853 sentences), settings fixed on validation
+System                                                   Acc   Known     Unk  MacroF1   WtdF1
+HMM + Viterbi (required model)                        0.7915  0.8849  0.3194   0.5672  0.7881
+HMM + Viterbi + unknown-word classes (extension)      0.8465  0.8850  0.6518   0.6147  0.8434
+Most-frequent-tag baseline                            0.7902  0.8926  0.2728   0.5510  0.7802
+Five most frequent confusions of the extension (gold -> predicted):
+  VP     -> NP     225
+  NP     -> N      181
+  NP     -> VP     141
+  VP     -> VREL   135
+  N      -> ADJ    125
+Saved to /home/kaku/Documents/Class/NLP/Amharic-POS/outputs/extension
+(took 4 s)
+
+===== 10 GPAC: sample and tag sentences (gpac_apply.py) =====
+skipped: data/raw/GPAC.txt not found
+
+===== 11 GPAC: score the manual sample (gpac_eval.py) =====
+Annotated tokens: 342 in 25 sentences (303 non-punctuation)
+Annotator agreement: 82.7% of all tokens, 80.5% of non-punctuation tokens, Cohen's kappa (non-punctuation) = 0.764
+Disagreements resolved by discussion: 59
+
+Tagger on the manual GPAC sample (25 sentences, 342 tokens)
+  Accuracy: 0.6082   without punctuation: 0.5677
+  Known words: 0.8871   unknown words (156 tokens): 0.2756
+  Macro F1 over 24 tags: 0.4248
+  Wrong tokens: 134 (listed in manual_eval_predictions.tsv)
+Saved to /home/kaku/Documents/Class/NLP/Amharic-POS/outputs/gpac/manual
+(took 1 s)
+
+===== 12 error analysis (uses the GPAC results when they exist) (error_analysis.py) =====
+WIC test: 4549 errors / 21819 tokens
+  unknown word        2453   53.9%
+  tokenisation           8    0.2%
+  rare tag              39    0.9%
+  attachment           460   10.1%
+  context override     272    6.0%
+  ambiguous word      1189   26.1%
+  other                128    2.8%
+Wrote /home/kaku/Documents/Class/NLP/Amharic-POS/outputs/error_analysis/cause_summary.csv, selected_errors.tsv and /home/kaku/Documents/Class/NLP/Amharic-POS/report/error_analysis.md
+(took 1 s)
+
+All steps finished in 18 s. Results are in outputs/ and report/.
+Skipped or with warnings: 10 GPAC: sample and tag sentences
+Log saved to outputs/run_log.txt
